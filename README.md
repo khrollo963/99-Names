@@ -1,4 +1,4 @@
-# ✧ Al-Asma al-Husna — The Ninety-Nine Names
+# ✧ Al-Asma al-Husna — The Ninety-Nine Names: https://khrollo963.github.io/99-Names/
 
 **A cosmic grimoire of talismans, khodams & correspondences**, built around the ninety-nine Divine Names of Allah — their talismanic magic squares (*awfaq*), angelic khodams, Quranic grounding, Abjad numerology, planetary week, and the zodiacal mystery-letters of the Qur'an.
 
