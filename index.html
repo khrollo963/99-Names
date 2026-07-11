@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Asma al-Husna — The Ninety-Nine Names</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;500;600;700&family=Metamorphous&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#030806;
+    --void-2:#061410;
+    --panel:rgba(6,26,20,0.62);
+    --panel-solid:#081d16;
+    --emerald:#00c878;
+    --emerald-deep:#0b4f3d;
+    --emerald-glow:#39ffb0;
+    --nebula-violet:#7b2ff7;
+    --nebula-magenta:#e026c4;
+    --starlight:#eafff5;
+    --starlight-dim:#a9d9c6;
+    --amber:#ffb347;
+    --line: rgba(57,255,176,0.28);
+  }
+  *{box-sizing:border-box;}
+  html{ font-size:112.5%; }
+  html,body{margin:0;padding:0;}
+  @media (max-width:480px){ html{ font-size:106%; } }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--void);
+    color:var(--starlight);
+    font-family:'Cormorant Garamond', serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- cosmic background layers ---------- */
+  #cosmic-bg{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  #cosmic-bg .nebula{
+    position:absolute; border-radius:50%; filter:blur(70px); opacity:0.55; mix-blend-mode:screen;
+    animation: drift 34s ease-in-out infinite alternate;
+  }
+  #cosmic-bg .n1{ width:56vw; height:56vw; left:-14vw; top:-16vw; background:radial-gradient(circle, var(--emerald) 0%, transparent 70%); animation-duration:38s; }
+  #cosmic-bg .n2{ width:48vw; height:48vw; right:-12vw; top:8vw; background:radial-gradient(circle, var(--nebula-violet) 0%, transparent 70%); animation-duration:44s; animation-direction:alternate-reverse; }
+  #cosmic-bg .n3{ width:42vw; height:42vw; left:20vw; bottom:-18vw; background:radial-gradient(circle, var(--nebula-magenta) 0%, transparent 72%); opacity:0.4; animation-duration:50s; }
+  #cosmic-bg .n4{ width:36vw; height:36vw; right:8vw; bottom:-10vw; background:radial-gradient(circle, var(--emerald-glow) 0%, transparent 70%); opacity:0.35; animation-duration:30s; }
+  @keyframes drift{ from{ transform:translate(0,0) scale(1);} to{ transform:translate(4vw,3vw) scale(1.12);} }
+
+  #cosmic-bg .mandala{
+    position:absolute; top:50%; left:50%; width:130vmin; height:130vmin;
+    transform:translate(-50%,-50%);
+    opacity:0.10;
+    animation: spin 220s linear infinite;
+  }
+  @keyframes spin{ from{ transform:translate(-50%,-50%) rotate(0deg);} to{ transform:translate(-50%,-50%) rotate(360deg);} }
+
+  #cosmic-bg .stars{ position:absolute; inset:0; }
+  #cosmic-bg .star{ position:absolute; background:var(--starlight); border-radius:50%; animation:twinkle ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{ opacity:0.15;} 50%{ opacity:1;} }
+
+  #cosmic-bg::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, transparent 0%, rgba(3,8,6,0.55) 65%, var(--void) 100%);
+  }
+
+  .arabic{ font-family:'Amiri', serif; direction:rtl; }
+  .arabic-display{ font-family:'Reem Kufi', sans-serif; direction:rtl; }
+  h1,h2,h3,.display{ font-family:'Metamorphous', serif; font-weight:400; }
+  .mono{ font-family:'Space Mono', monospace; }
+
+  /* ---------- layout shell ---------- */
+  #app{ position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:26px 18px 70px; }
+
+  header.top{ text-align:center; margin-bottom:26px; }
+  .rub-el-hizb{ color:var(--emerald-glow); font-size:1.7rem; letter-spacing:0.3em; opacity:0.9; text-shadow:0 0 14px var(--emerald-glow); }
+  header.top h1{
+    color:var(--starlight);
+    font-size:clamp(1.5rem, 4.6vw, 2.35rem);
+    letter-spacing:0.09em;
+    margin:10px 0 5px;
+    text-shadow: 0 0 22px rgba(57,255,176,0.55), 0 0 46px rgba(123,47,247,0.28);
+  }
+  header.top .arabic-title{
+    font-size:clamp(2.1rem, 7vw, 3.5rem);
+    color:var(--emerald-glow);
+    margin:0 0 10px;
+    line-height:1.35;
+    text-shadow:0 0 24px rgba(57,255,176,0.6), 0 0 60px rgba(123,47,247,0.35);
+  }
+  header.top .subtitle{
+    color:var(--starlight-dim);
+    font-style:italic;
+    font-size:1.2rem;
+    letter-spacing:0.03em;
+  }
+  .divider{
+    width:min(420px, 80%);
+    margin:20px auto;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--emerald) 20%, var(--nebula-violet) 50%, var(--emerald) 80%, transparent);
+    position:relative;
+  }
+  .divider::after{
+    content:"۞";
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    background:var(--void); padding:0 12px; color:var(--emerald-glow);
+    font-size:1.15rem; text-shadow:0 0 10px var(--emerald-glow);
+  }
+
+  /* ---------- tab nav ---------- */
+  nav.tabs{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+    margin-bottom:30px;
+  }
+  nav.tabs button{
+    font-family:'Space Mono', monospace;
+    font-size:0.95rem; font-weight:700; letter-spacing:0.04em;
+    color:var(--starlight-dim);
+    background:rgba(11,79,61,0.28);
+    backdrop-filter:blur(6px);
+    border:1px solid var(--line);
+    padding:11px 19px;
+    cursor:pointer;
+    border-radius:20px;
+    transition:all .25s ease;
+    text-transform:uppercase;
+  }
+  nav.tabs button:hover{ color:var(--emerald-glow); border-color:var(--emerald-glow); box-shadow:0 0 14px rgba(57,255,176,0.3); }
+  nav.tabs button.active{
+    color:#02150f;
+    background:linear-gradient(120deg, var(--emerald-glow), var(--emerald) 60%, var(--nebula-violet) 130%);
+    border-color:var(--emerald-glow);
+    box-shadow:0 0 22px rgba(57,255,176,0.5);
+  }
+
+  section.panel{ display:none; animation:fadein .4s ease; }
+  section.panel.active{ display:block; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .panel-intro{ text-align:center; max-width:720px; margin:0 auto 28px; color:var(--starlight-dim); font-size:1.22rem; line-height:1.6;}
+  .panel-intro b{ color:var(--emerald-glow); font-weight:600;}
+
+  /* ---------- glass panel base ---------- */
+  .glass{
+    background:var(--panel);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+
+  /* ---------- Allah distinguished card ---------- */
+  .allah-card{
+    max-width:370px; margin:0 auto 30px;
+    background:radial-gradient(ellipse at center, rgba(123,47,247,0.22) 0%, rgba(6,26,20,0.75) 70%);
+    border:1px solid var(--emerald-glow);
+    backdrop-filter:blur(8px);
+    box-shadow:0 0 0 1px rgba(57,255,176,0.15), 0 0 40px rgba(57,255,176,0.28), inset 0 0 40px rgba(123,47,247,0.15);
+    border-radius:14px; padding:22px 22px; text-align:center; cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .allah-card:hover{ transform:translateY(-4px); box-shadow:0 0 0 1px rgba(57,255,176,0.35), 0 0 60px rgba(57,255,176,0.42), inset 0 0 40px rgba(123,47,247,0.2); }
+  .allah-card .arabic{ font-size:3rem; color:var(--emerald-glow); margin-bottom:5px; text-shadow:0 0 18px rgba(57,255,176,0.6);}
+  .allah-card .eng{ color:var(--starlight); letter-spacing:0.15em; font-size:0.98rem; text-transform:uppercase; font-family:'Space Mono',monospace;}
+  .allah-card .tag{ color:var(--starlight-dim); font-size:0.95rem; font-style:italic; margin-top:5px;}
+
+  /* ---------- grid of 99 ---------- */
+  .names-grid{
+    display:grid;
+    grid-template-columns:repeat(8, 1fr);
+    gap:8px;
+    max-width:1080px; margin:0 auto;
+  }
+  @media (max-width:900px){ .names-grid{ grid-template-columns:repeat(5,1fr);} }
+  @media (max-width:620px){ .names-grid{ grid-template-columns:repeat(4,1fr);} }
+  @media (max-width:420px){ .names-grid{ grid-template-columns:repeat(3,1fr); gap:6px;} .name-cell .ar{ font-size:1.28rem;} .name-cell .en{ font-size:0.66rem;} .name-cell{ padding:8px 3px 7px;} }
+
+  .name-cell{
+    background:rgba(8,29,22,0.65);
+    backdrop-filter:blur(4px);
+    color:var(--starlight);
+    border:1px solid rgba(57,255,176,0.22);
+    border-radius:7px;
+    padding:11px 5px 10px;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .name-cell:hover{
+    transform:translateY(-3px) scale(1.04);
+    border-color:var(--emerald-glow);
+    background:rgba(11,79,61,0.55);
+    box-shadow:0 6px 20px rgba(0,0,0,0.4), 0 0 18px rgba(57,255,176,0.4);
+    z-index:2;
+  }
+  .name-cell .idx{ position:absolute; top:3px; left:5px; font-size:0.68rem; color:var(--amber); font-weight:700; font-family:'Space Mono',monospace;}
+  .name-cell .ar{ font-family:'Amiri', serif; font-size:1.55rem; line-height:1.3; margin-top:8px; color:var(--emerald-glow);}
+  .name-cell .en{ font-size:0.74rem; letter-spacing:0.02em; margin-top:4px; color:var(--starlight-dim); text-transform:uppercase; font-family:'Space Mono',monospace;}
+  .name-cell.missing-flag::after{
+    content:"";
+    position:absolute; top:5px; right:6px; width:7px; height:7px; border-radius:50%;
+    background:var(--nebula-magenta);
+    box-shadow:0 0 6px var(--nebula-magenta);
+  }
+
+  /* ---------- modal ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(1,4,3,0.86);
+    display:none; align-items:flex-start; justify-content:center;
+    padding:26px 14px; overflow-y:auto; z-index:50;
+    backdrop-filter: blur(4px);
+  }
+  .modal-backdrop.open{ display:flex; }
+  .modal-card{
+    background:linear-gradient(180deg, rgba(8,29,22,0.97) 0%, rgba(3,10,8,0.98) 100%);
+    color:var(--starlight);
+    max-width:680px; width:100%;
+    border-radius:14px;
+    border:1px solid var(--emerald);
+    box-shadow:0 20px 70px rgba(0,0,0,0.7), 0 0 60px rgba(57,255,176,0.18), 0 0 0 1px rgba(57,255,176,0.15);
+    position:relative;
+    margin:auto;
+    padding:0 0 30px;
+  }
+  .modal-close{
+    position:absolute; top:12px; right:16px;
+    background:none; border:none; font-size:1.9rem; color:var(--nebula-magenta);
+    cursor:pointer; line-height:1; padding:4px 8px; font-family:serif;
+    text-shadow:0 0 10px rgba(224,38,196,0.6);
+  }
+  .modal-close:hover{ color:var(--emerald-glow); text-shadow:0 0 10px rgba(57,255,176,0.7);}
+  .modal-head{
+    background:radial-gradient(ellipse at top, rgba(123,47,247,0.28) 0%, rgba(3,10,8,0.9) 75%);
+    color:var(--starlight);
+    border-radius:14px 14px 0 0;
+    padding:28px 26px 20px;
+    text-align:center;
+    border-bottom:1px solid var(--emerald);
+  }
+  .modal-head .idx-badge{
+    display:inline-block; color:var(--amber); font-size:0.88rem; letter-spacing:0.15em;
+    border:1px solid var(--amber); padding:3px 12px; border-radius:20px; margin-bottom:14px;
+    font-family:'Space Mono',monospace;
+  }
+  .modal-head .ar{ font-family:'Amiri', serif; font-size:3.1rem; color:var(--emerald-glow); margin:2px 0; text-shadow:0 0 22px rgba(57,255,176,0.5);}
+  .modal-head .translit{ font-family:'Metamorphous', serif; font-size:1.3rem; letter-spacing:0.03em; }
+  .modal-head .meaning{ font-style:italic; color:var(--starlight-dim); margin-top:6px; font-size:1.15rem;}
+
+  .modal-body{ padding:22px 26px 0; }
+  .stat-row{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:16px 0 20px; }
+  .stat-chip{
+    background:rgba(57,255,176,0.06); border:1px solid rgba(57,255,176,0.3);
+    border-radius:8px; padding:10px 17px; text-align:center; min-width:135px;
+  }
+  .stat-chip .label{ font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--emerald-glow); font-weight:700; font-family:'Space Mono',monospace;}
+  .stat-chip .val{ font-size:1.35rem; color:var(--starlight); margin-top:4px; font-family:'Metamorphous',serif;}
+  .stat-chip.khodam .val{ font-family:'Cormorant Garamond',serif; font-size:1.15rem; direction:ltr;}
+
+  .section-label{
+    font-family:'Metamorphous', serif; font-size:0.98rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--nebula-magenta); text-align:center;
+    margin:26px 0 14px; position:relative;
+  }
+  .section-label::before, .section-label::after{
+    content:""; position:absolute; top:50%; width:22%; height:1px; background:rgba(57,255,176,0.3);
+  }
+  .section-label::before{ left:0; } .section-label::after{ right:0; }
+
+  /* wafq magic square */
+  .wafq-wrap{ display:flex; justify-content:center; margin:10px 0 6px; }
+  table.wafq{
+    border-collapse:collapse;
+    background:rgba(3,10,8,0.7);
+    box-shadow:0 0 24px rgba(57,255,176,0.22), inset 0 0 0 1px var(--emerald);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  table.wafq td{
+    border:1px solid rgba(57,255,176,0.35);
+    width:54px; height:50px;
+    text-align:center; vertical-align:middle;
+    font-family:'Space Mono', monospace;
+    font-size:1.18rem;
+    color:var(--amber);
+    padding:0;
+    text-shadow:0 0 8px rgba(255,179,71,0.4);
+  }
+  table.wafq td.letter-cell{ color:var(--nebula-magenta); font-weight:700; font-family:'Amiri',serif; font-size:1.3rem; background:rgba(224,38,196,0.08); text-shadow:0 0 8px rgba(224,38,196,0.4);}
+
+  .missing-note{
+    text-align:center; color:var(--nebula-magenta); font-style:italic; font-family:'Cormorant Garamond', serif;
+    font-size:1.2rem; padding:14px 12px; border:1px dashed var(--nebula-magenta); border-radius:8px; background:rgba(224,38,196,0.06);
+  }
+  .ritual-text{
+    font-family:'Cormorant Garamond', serif; font-size:1.28rem; line-height:1.65; color:var(--starlight);
+    padding:0 4px;
+  }
+  .grid-value-note{ text-align:center; font-size:0.9rem; color:var(--starlight-dim); margin-top:9px; font-style:italic;}
+
+  /* ---------- miscellaneous calculations ---------- */
+  details.misc-calc{
+    margin-top:24px; border:1px solid rgba(255,179,71,0.4); border-radius:8px;
+    background:rgba(255,179,71,0.04); overflow:hidden;
+  }
+  details.misc-calc summary{
+    cursor:pointer; padding:14px 20px; font-family:'Space Mono',monospace; font-size:0.95rem;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--amber); list-style:none;
+    display:flex; align-items:center; justify-content:space-between; user-select:none;
+  }
+  details.misc-calc summary::-webkit-details-marker{ display:none; }
+  details.misc-calc summary::after{ content:"✦ reveal"; font-size:0.8rem; color:var(--starlight-dim); }
+  details.misc-calc[open] summary::after{ content:"✦ hide"; }
+  details.misc-calc summary:hover{ color:var(--emerald-glow); }
+  .calc-list{ padding:5px 20px 18px; display:flex; flex-direction:column; gap:9px; }
+  .calc-line{
+    font-family:'Space Mono', monospace; font-size:0.96rem; color:var(--starlight-dim);
+    display:flex; flex-wrap:wrap; gap:7px; align-items:baseline; line-height:1.5;
+    border-bottom:1px dotted rgba(255,179,71,0.15); padding-bottom:7px;
+  }
+  .calc-line .clabel{ color:var(--emerald-glow); font-weight:700; min-width:165px; }
+  .calc-line .cexpr{ color:var(--starlight-dim); }
+  .calc-line .csum{ color:var(--amber); font-weight:700; }
+  .calc-note{ font-size:0.88rem; color:var(--starlight-dim); font-style:italic; padding:2px 20px 14px; font-family:'Cormorant Garamond',serif; line-height:1.5;}
+
+  /* ---------- roster (name list) ---------- */
+  .roster-grid{
+    columns:4; column-gap:28px; max-width:1020px; margin:0 auto;
+  }
+  @media (max-width:900px){ .roster-grid{ columns:2; } }
+  @media (max-width:520px){ .roster-grid{ columns:1; } }
+  .roster-item{
+    display:flex; align-items:baseline; gap:9px; padding:7px 9px;
+    break-inside:avoid; cursor:pointer; border-radius:6px; color:var(--starlight);
+    transition:background .15s ease, color .15s ease;
+  }
+  .roster-item:hover{ background:rgba(57,255,176,0.1); color:var(--emerald-glow); }
+  .roster-item .n{ color:var(--amber); font-size:0.92rem; width:1.8em; text-align:right; flex-shrink:0; font-family:'Space Mono',monospace;}
+  .roster-item .name{ font-size:1.18rem; }
+
+  /* ---------- seminar ---------- */
+  .verse-card{
+    max-width:780px; margin:0 auto 16px; background:rgba(57,255,176,0.05);
+    border-left:3px solid var(--emerald-glow); border-radius:0 8px 8px 0; padding:17px 22px;
+  }
+  .verse-card .ref{ color:var(--emerald-glow); font-family:'Space Mono',monospace; font-size:0.88rem; letter-spacing:0.06em; margin-bottom:7px; text-transform:uppercase;}
+  .verse-card p{ font-family:'Cormorant Garamond', serif; font-size:1.28rem; line-height:1.6; margin:0; color:var(--starlight);}
+
+  .seminar-section{ max-width:780px; margin:0 auto 22px; }
+  .seminar-section h3{ color:var(--nebula-magenta); font-size:1.28rem; letter-spacing:0.03em; margin-bottom:9px;}
+  .seminar-section p{ font-family:'Cormorant Garamond', serif; font-size:1.27rem; line-height:1.7; color:var(--starlight); margin:0;}
+  .source-note{ max-width:780px; margin:28px auto 0; font-size:0.96rem; color:var(--starlight-dim); text-align:center; font-style:italic;}
+
+  /* ---------- abjad ---------- */
+  .abjad-table{ max-width:900px; margin:0 auto; border-collapse:collapse; width:100%; }
+  .abjad-table th{
+    font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--emerald-glow); border-bottom:1px solid var(--emerald); padding:11px 4px; text-align:center; font-weight:700;
+  }
+  .abjad-table td{ text-align:center; padding:12px 4px; border-bottom:1px solid rgba(57,255,176,0.12); color:var(--starlight); font-size:1.05rem; }
+  .abjad-table td.ar{ font-family:'Amiri', serif; font-size:1.6rem; color:var(--emerald-glow); }
+  .abjad-table td.val{ font-family:'Space Mono',monospace; color:var(--amber); }
+  .abjad-table tr:hover td{ background:rgba(57,255,176,0.06); }
+
+  .abjad-calc{
+    max-width:560px; margin:34px auto 0; text-align:center;
+    border:1px solid var(--line); border-radius:12px; padding:22px 24px;
+    background:rgba(11,79,61,0.18); backdrop-filter:blur(6px);
+  }
+  .abjad-calc label{ display:block; font-size:0.88rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--emerald-glow); margin-bottom:10px; font-family:'Space Mono',monospace;}
+  .abjad-calc input{
+    width:100%; font-family:'Amiri', serif; font-size:1.65rem; direction:rtl; text-align:center;
+    background:rgba(3,10,8,0.6); color:var(--starlight); border:1px solid var(--emerald); border-radius:8px; padding:11px 13px;
+  }
+  .abjad-calc input:focus{ outline:none; box-shadow:0 0 0 2px rgba(57,255,176,0.4); }
+  .abjad-calc .result{ margin-top:15px; font-family:'Metamorphous',serif; font-size:1.5rem; color:var(--amber); min-height:1.6em; text-shadow:0 0 14px rgba(255,179,71,0.4);}
+  .abjad-calc .breakdown{ font-size:0.94rem; color:var(--starlight-dim); margin-top:5px; min-height:1.2em; direction:ltr; font-family:'Space Mono',monospace;}
+
+  /* ---------- days of week ---------- */
+  .days-list{ max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .day-row{
+    display:grid; grid-template-columns:155px 55px 1fr 1fr; align-items:center; gap:16px;
+    background:rgba(11,79,61,0.14); border:1px solid var(--line); border-radius:10px; padding:15px 20px;
+    backdrop-filter:blur(6px);
+  }
+  .day-row.today{ border-color:var(--emerald-glow); background:rgba(57,255,176,0.14); box-shadow:0 0 22px rgba(57,255,176,0.3);}
+  .day-row .dayname{ font-family:'Metamorphous',serif; font-size:1.05rem; color:var(--starlight);}
+  .day-row .glyph{ font-size:1.9rem; color:var(--amber); text-align:center; text-shadow:0 0 12px rgba(255,179,71,0.5);}
+  .day-row .angel{ font-size:1.08rem; }
+  .day-row .angel .ar, .day-row .terr .ar{ font-family:'Amiri',serif; font-size:1.25rem; color:var(--emerald-glow); margin-left:7px;}
+  .day-row .terr{ font-size:1.08rem; color:var(--starlight-dim);}
+  .day-row .lbl{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--starlight-dim); display:block; font-family:'Space Mono',monospace;}
+  .today-badge{ display:inline-block; margin-left:8px; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:#02150f; background:var(--emerald-glow); padding:2px 9px; border-radius:10px; vertical-align:middle; font-family:'Space Mono',monospace;}
+  @media (max-width:700px){ .day-row{ grid-template-columns:1fr 1fr; grid-template-areas:"name glyph" "angel terr"; } .day-row .dayname{grid-area:name;} .day-row .glyph{grid-area:glyph; text-align:right;} .day-row .angel{grid-area:angel;} .day-row .terr{grid-area:terr;} }
+
+  /* ---------- mystery letters / zodiac wheel ---------- */
+  .wheel-wrap{ display:flex; justify-content:center; margin:10px auto 34px; }
+  .wheel-wrap svg{ max-width:460px; width:100%; height:auto; filter:drop-shadow(0 0 22px rgba(57,255,176,0.25)); }
+  .zodiac-list{ max-width:680px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; }
+  @media (max-width:520px){ .zodiac-list{ grid-template-columns:1fr; } }
+  .zodiac-row{ display:flex; align-items:center; gap:13px; padding:10px 12px; border-bottom:1px solid rgba(57,255,176,0.12); }
+  .zodiac-row .ar{ font-family:'Amiri',serif; font-size:1.75rem; color:var(--emerald-glow); width:2.2em; text-align:center;}
+  .zodiac-row .znames{ display:flex; flex-direction:column; }
+  .zodiac-row .zlet{ font-size:1.02rem; color:var(--starlight-dim); font-family:'Space Mono',monospace;}
+  .zodiac-row .zsign{ font-size:1.2rem; color:var(--starlight); font-family:'Metamorphous',serif; letter-spacing:0.01em;}
+
+  /* ---------- delivered by / acknowledgments (colophon pages) ---------- */
+  .colophon-head{ text-align:center; max-width:780px; margin:0 auto 30px; }
+  .colophon-head .c-arabic{ font-family:'Reem Kufi', sans-serif; direction:rtl; font-size:2.2rem; color:var(--emerald-glow); text-shadow:0 0 20px rgba(57,255,176,0.5); margin-bottom:8px;}
+  .colophon-head h2{ font-family:'Metamorphous',serif; font-size:1.7rem; color:var(--starlight); letter-spacing:0.03em; margin:0 0 4px; }
+  .colophon-head .c-sub{ font-style:italic; color:var(--nebula-magenta); font-size:1.1rem; }
+  .colophon-body{ max-width:780px; margin:0 auto; }
+  .colophon-body p{ font-family:'Cormorant Garamond', serif; font-size:1.25rem; line-height:1.75; color:var(--starlight); margin:0 0 18px;}
+  .transcription-note{
+    max-width:780px; margin:22px auto 0; text-align:center; font-style:italic;
+    color:var(--amber); font-size:1.08rem; padding:14px 18px; border:1px dashed rgba(255,179,71,0.5);
+    border-radius:8px; background:rgba(255,179,71,0.05);
+  }
+
+  .link-grid{ max-width:780px; margin:32px auto 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:14px; }
+  .link-chip{
+    display:flex; align-items:center; gap:12px; padding:14px 16px;
+    background:rgba(11,79,61,0.2); border:1px solid var(--line); border-radius:10px;
+    text-decoration:none; color:var(--starlight); transition:all .2s ease; backdrop-filter:blur(6px);
+  }
+  .link-chip:hover{ border-color:var(--emerald-glow); background:rgba(57,255,176,0.12); transform:translateY(-2px); box-shadow:0 6px 18px rgba(57,255,176,0.2);}
+  .link-chip .licon{ font-size:1.6rem; flex-shrink:0; }
+  .link-chip .ltext{ display:flex; flex-direction:column; overflow:hidden; }
+  .link-chip .llabel{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--emerald-glow); font-family:'Space Mono',monospace; }
+  .link-chip .lhandle{ font-size:1.08rem; font-family:'Metamorphous',serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .donate-block{
+    max-width:420px; margin:26px auto 0; text-align:center;
+    padding:22px 24px; border:1px solid var(--amber); border-radius:14px;
+    background:radial-gradient(ellipse at center, rgba(255,179,71,0.14) 0%, rgba(6,26,20,0.6) 80%);
+    box-shadow:0 0 30px rgba(255,179,71,0.18);
+  }
+  .donate-block .dtitle{ font-family:'Metamorphous',serif; font-size:1.2rem; color:var(--amber); margin-bottom:6px; }
+  .donate-block .dhandle{ font-family:'Space Mono',monospace; font-size:0.95rem; color:var(--starlight-dim); margin-bottom:14px; }
+  .donate-block a.dbtn{
+    display:inline-block; padding:12px 30px; border-radius:30px; text-decoration:none;
+    background:linear-gradient(120deg, var(--amber), #ff8a3d); color:#1c0d02; font-weight:700;
+    font-family:'Space Mono',monospace; letter-spacing:0.04em; font-size:0.95rem; text-transform:uppercase;
+    box-shadow:0 4px 18px rgba(255,179,71,0.4); transition:transform .2s ease;
+  }
+  .donate-block a.dbtn:hover{ transform:translateY(-2px) scale(1.03); }
+
+  .colophon-source{ max-width:780px; margin:24px auto 0; font-size:0.9rem; color:var(--starlight-dim); text-align:center; font-style:italic;}
+
+  footer.foot{ text-align:center; margin-top:54px; color:var(--starlight-dim); font-size:0.92rem; font-style:italic;}
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--void); }
+  ::-webkit-scrollbar-thumb{ background:var(--emerald-deep); border-radius:5px; }
+</style>
+</head>
+<body>
+<div id="cosmic-bg">
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+  <div class="nebula n4"></div>
+  <div class="mandala" id="mandala-svg"></div>
+  <div class="stars" id="stars"></div>
+</div>
+<div id="app">
+
+  <header class="top">
+    <div class="rub-el-hizb">۞</div>
+    <div class="arabic-title arabic-display">اَلْاَسْمَاءُ ٱلْحُسْنَى</div>
+    <h1>THE NINETY-NINE NAMES</h1>
+    <div class="subtitle">A cosmic grimoire of the Divine Names — talismans, khodams &amp; correspondences</div>
+    <div class="divider"></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="grid" class="active">The Grid</button>
+    <button data-tab="roster">The Roster</button>
+    <button data-tab="seminar">The Seminar</button>
+    <button data-tab="abjad">Abjad Cipher</button>
+    <button data-tab="days">Planetary Week</button>
+    <button data-tab="mystery">Mystery Letters</button>
+    <button data-tab="delivered">Delivered By</button>
+    <button data-tab="ack">Acknowledgments</button>
+  </nav>
+
+  <section class="panel active" id="panel-grid">
+    <p class="panel-intro">Tap any Name to open its talismanic square, numerological value, and angelic khodam. <b>Al-Wahid</b> and three other talismans are absent from the source manuscript and are marked accordingly.</p>
+    <div class="allah-card" id="allah-card"></div>
+    <div class="names-grid" id="names-grid"></div>
+  </section>
+
+  <section class="panel" id="panel-roster">
+    <p class="panel-intro">The full roster in canonical order.</p>
+    <div class="roster-grid" id="roster-grid"></div>
+  </section>
+
+  <section class="panel" id="panel-seminar">
+    <p class="panel-intro">On the nature and use of the Divine Names — condensed and paraphrased from the source manuscript, grounded in four Quranic passages.</p>
+    <div id="verses-wrap"></div>
+    <div id="seminar-wrap"></div>
+    <p class="source-note" id="source-note"></p>
+  </section>
+
+  <section class="panel" id="panel-abjad">
+    <p class="panel-intro">The 28-letter Abjad cipher: sequential order (ابجد هوز...) alongside true gematrical value.</p>
+    <table class="abjad-table" id="abjad-table"></table>
+    <div class="abjad-calc">
+      <label for="abjad-input">Gematria Calculator — type an Arabic word or name</label>
+      <input type="text" id="abjad-input" class="arabic" placeholder="اكتب هنا…" autocomplete="off">
+      <div class="result" id="abjad-result">—</div>
+      <div class="breakdown" id="abjad-breakdown"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-days">
+    <p class="panel-intro">The seven planetary rulers of the week, their angels, and their terrestrial (jinn) courts.</p>
+    <div class="days-list" id="days-list"></div>
+  </section>
+
+  <section class="panel" id="panel-mystery">
+    <p class="panel-intro">The fourteen <em>muqatta'at</em> — the Qur'an's disjointed "mystery letters" — mapped to the twelve signs of the zodiac.</p>
+    <div class="wheel-wrap" id="wheel-wrap"></div>
+    <div class="zodiac-list" id="zodiac-list"></div>
+  </section>
+
+  <section class="panel" id="panel-delivered">
+    <div id="delivered-wrap"></div>
+  </section>
+
+  <section class="panel" id="panel-ack">
+    <div id="ack-wrap"></div>
+  </section>
+
+  <footer class="foot">Neo-Hermetic Order of Melchizedek &middot; compiled for private study &amp; ritual reference</footer>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal-card" id="modal-card"></div>
+</div>
+
+<script>
+const NAMES = [{"index": 0, "name": "Allah", "arabic": "الله", "meaning": "God", "value": 66, "khodam": ["Kahyail"], "talisman": {"grid": [["21", "26", "19"], ["20", "22", "24"], ["25", "18", "23"]], "grid_missing": false, "value_on_page": 66, "text": "Engraving this sigil on a silver ring during the exaltation of Saturn has under their obedience all spirituality."}}, {"index": 1, "name": "Ar Rahman", "arabic": "الرَّحْمَن", "meaning": "The All-Compassionate", "value": 298, "khodam": ["Zaryalin", "Tharfayail"], "talisman": {"grid": [["N", "A", "M", "H", "R"], ["38", "11", "198", "48", "4"], ["196", "51", "2", "41", "9"], ["5", "39", "7", "199", "49"], ["10", "197", "52", "3", "37"]], "grid_missing": false, "value_on_page": 298, "text": "Saturn exaltation; Making and carrying this talisman immerses one in God’s complacency and will gain sympathy from others without annoyance. Placing the talisman in the water to drink for a burning fever restores it on a spot. Chanting this name gains you the sight of creatures with the eyes of clemency."}}, {"index": 2, "name": "Ar Rahim", "arabic": "الرَّحِيم", "meaning": "The All-Merciful", "value": 258, "khodam": ["'Azmayail"], "talisman": {"grid": [["M", "I", "H", "R"], ["201", "7", "11", "39"], ["12", "42", "198", "6"], ["5", "199", "41", "13"]], "grid_missing": false, "value_on_page": 258, "text": "Write this name 8 times a clean vessel when the moon is exalted. Dissolve it with rain water and drink from it, whoever feels cruelty there disappears by God’s command. If it is written and dissolved in water and a person who has a burning fever drinks from it, the fever disappears from them. Whoever chants this name is attended to his prayers and it is security in the face of the vicissitudes of destiny."}}, {"index": 3, "name": "Al Malik", "arabic": "الْمَلِك", "meaning": "The Absolute Ruler / The King", "value": 90, "khodam": ["Haihayail", "Haiyail"], "talisman": {"grid": [["M", "13", "37"], ["27", "L", "33"], ["23", "47", "K"]], "grid_missing": false, "value_on_page": 90, "text": "The name is profitable for kings and the rest of the people who are close to them. Recite Quran 3:26 over this. This is one of the sublime secrets, this attains the love and respect of kings. Continually reciting this name, tyrants are led by the caster to protect and solve needs."}}, {"index": 4, "name": "Al Quddus", "arabic": "الْقُدُّوس", "meaning": "The Pure One / The Holy", "value": 170, "khodam": ["Anyail"], "talisman": {"grid": [["S", "D", "U", "Q"], ["5", "99", "57", "9"], ["98", "6", "8", "58"], ["7", "59", "101", "3"]], "grid_missing": false, "value_on_page": 170, "text": "An enormously valuable name, reciting this name until reaching a spiritual state is freed from all reprehensible spiritual state. God frees them from all reproachable desires. Supposed to be written in a Jupiter exaltation. Loved and honored by all creatures. God promotes on the user’s tongue God’s praise."}}, {"index": 5, "name": "As Salaam", "arabic": "السَّلَام", "meaning": "The Source of Peace", "value": 131, "khodam": ["Dar'ayail", "Ba'thayail"], "talisman": {"grid": [["M", "A", "L", "S"], ["31", "59", "37", "4"], ["58", "32", "3", "38"], ["2", "39", "61", "29"]], "grid_missing": false, "value_on_page": 131, "text": "Carry with yourself this name and you will avoid seeing that which displeases God. Reciting it continuously secures safety from misfortunes. For in it it’s recitation, are the secrets known of the first and last degrees of spiritual masters. This recitation secures safety."}}, {"index": 6, "name": "Al Mu'min", "arabic": "الْمُؤْمِن", "meaning": "The Inspirer of Faith / The Faithful", "value": 136, "khodam": ["Haqyail", "Qalyail"], "talisman": {"grid": [["25", "45", "47", "19"], ["35", "31", "29", "41"], ["27", "39", "37", "33"], ["49", "21", "23", "43"]], "grid_missing": false, "value_on_page": 136, "text": "Gives security, prevents one from uttering lies by God if chanted. Composed at the moment of Jupiter’s exaltation, God facilitates everything concerning religious duties and earthly affairs."}}, {"index": 7, "name": "Al Muhaymin", "arabic": "الْمُهَيْمِن", "meaning": "The Guardian / The Protector", "value": 145, "khodam": ["Qathyail"], "talisman": {"grid": [["N", "M", "Y", "HM"], ["9", "46", "49", "41"], ["47", "12", "38", "48"], ["39", "47", "48", "11"]], "grid_missing": false, "value_on_page": 145, "text": "Chanting this until a spiritual state is derived, comes to know the essence of all things. Construct the talisman when the Moon or Saturn is in its exaltation and after having recited the Name the number of times of its numerical value, God delivers him from the evil of the accursed Demon. Reciting this name continuously makes one see the hidden intentions of the Devil’s whispers."}}, {"index": 8, "name": "Al 'Aziz", "arabic": "الْعَزِيز", "meaning": "The Victorious / The Mighty", "value": 94, "khodam": ["Manjayail", "Raidhayail"], "talisman": {"grid": [["19", "29", "30", "16"], ["24", "22", "21", "27"], ["20", "26", "25", "23"], ["31", "17", "18", "28"]], "grid_missing": false, "value_on_page": 94, "text": "Engrave this while Mars is exalted. Doing so acquires power over the enemies of God. Reciting this gives from God desires that are so satiated one does not have to humble himself to any leader. The one who makes continuous chanting of this name gains security and strength in the face of fear."}}, {"index": 9, "name": "Al Jabbar", "arabic": "الْجَبَّار", "meaning": "The Compeller / The Repairer", "value": 206, "khodam": ["Rahail", "Shadqail", "Rajfail"], "talisman": {"grid": [["51", "54", "57", "44"], ["56", "45", "50", "55"], ["46", "59", "52", "49"], ["53", "48", "47", "58"]], "grid_missing": false, "value_on_page": 206, "text": "Composed in Mars in it’s exaltation. It’s bearer will be respected by all people and all who meet him will submit and make his will their own. Whoever undertakes chanting this name will not look at anyone without covering him with respect towards him. Writing this name and “Lord Of Majesty and Generosity” on a leaf at any time you please and being under ritual purity, puts it under his head while sitting among the people. God beautifies him in the eyes of others."}}, {"index": 10, "name": "Al Mutakabbir", "arabic": "الْمُتَكَبِّر", "meaning": "The Greatest / The Self-Expanding", "value": 662, "khodam": ["Khathyail", "Sajyail"], "talisman": {"grid": [["R", "B", "K", "T", "M"], ["18", "403", "38", "198", "5"], ["36", "201", "3", "21", "401"], ["6", "19", "399", "39", "199"], ["402", "37", "202", "4", "17"]], "grid_missing": false, "value_on_page": 662, "text": "Write this name on the walls of a city or around a house or other building writing around it in ninety four places while the preacher is in the pulpit during the Friday sermon. God protects that city or building from any event or threat occurring at that night. Arrange the talisman while Mars is in its moment of exaltation, humiliates by it any overbearing person. Relayed by a master that person who undertakes its chanting gets the powerful to be guided by them and listen to their words."}}, {"index": 11, "name": "Al Khaliq", "arabic": "الْخَالِق", "meaning": "The Creator", "value": 731, "khodam": ["Haqyail", "Thamakhil"], "talisman": {"grid": [["Q", "L", "A", "KH"], ["597", "4", "31", "99"], ["32", "98", "598", "3"], ["2", "599", "101", "29"]], "grid_missing": false, "value_on_page": 731, "text": "Is very useful for the master of works, and works of Wisdom (alchemy) as well as the works of corruption. Whoever records it on a seal, the ascendant being one of the zodiac signs of the fire element, wears it in a ring and copulates with his wife, she becomes pregnant. Humility is essential."}}, {"index": 12, "name": "Al Bari'", "arabic": "الْبَارِئ", "meaning": "The Maker of Order / From Nothing", "value": 213, "khodam": ["Salsail"], "talisman": {"grid": [["70", "75", "68"], ["69", "71", "73"], ["74", "67", "72"]], "grid_missing": false, "value_on_page": 213, "text": "Has a peculiar characteristic of helping in these works that require a long and constant process. Concerning the different forms of preparations.. So chanting this name is profitable to the blacksmith, carpenter and jeweller. Reveals the realms of forms and patterns. Hold the proper medicine in their hand when chanting this name when dealing with sick people."}}, {"index": 13, "name": "Al Mushawwir", "arabic": "الْمُصَوِّر", "meaning": "The Shaper of Beauty / The Fashioner", "value": 336, "khodam": ["Hauqalin"], "talisman": {"grid": [["R", "WW", "S", "M"], ["89", "41", "199", "13"], ["42", "92", "10", "198"], ["11", "197", "43", "91"]], "grid_missing": false, "value_on_page": 336, "text": "Whoever chants this name is facilitated in all those trades he desires in which it is a matter of mixing elements and shaping materials. Engrave its magic square on a glass or ceramic seal, they will never err in working with these materials. Undertake the chant and firmly be instructed in divine science, intelligible meanings descend upon us in sensory forms. That which no one understands except one who has attained total unveiling and clear intuition. And whoever undertakes it’s chant is facilitated in everything related to the crafts in which it is a matter of creating forms."}}, {"index": 14, "name": "Al Ghaffar", "arabic": "الْغَفَّار", "meaning": "The Forgiving / The Absolver", "value": 1281, "khodam": ["Jar'ayail"], "talisman": {"grid": [["R", "A", "FF", "G"], ["1001", "159", "2", "199"], ["3", "202", "998", "158"], ["157", "999", "201", "4"]], "grid_missing": false, "value_on_page": 1282, "text": "Write in a square written on a sheet of lead on the last night of the month. After reciting this name the number of times of it’s numerical value. And then carries it with them, God hides him from the eyes of every wicked person. And if he possesses a high spiritual condition, he thereby becomes invisible to the eyes of people. That is why he has a magnificent usefulness in battles. Whosoever Truth compels to witness that which he cannot bear to see, let him have recourse to it’s recitation. Also he to whom God has revealed the condition of His creatures and the hidden parts of his secrets and is not able to conceal it, let him seek refuge in God."}}, {"index": 15, "name": "Al Qahhar", "arabic": "الْقَهَّار", "meaning": "The Subduer / The Dominant", "value": 306, "khodam": ["Wahyail", "Kasfayail"], "talisman": {"grid": [["R", "A", "HH", "Q"], ["11", "99", "197", "4"], ["95", "12", "3", "198"], ["2", "199", "101", "9"]], "grid_missing": false, "value_on_page": 306, "text": "Whoever makes the chant of this Name in order to curse an evil person. He is reprimanded on the spot. And who arranges it in a square while Mars is exalting it and carries it with him, he will conquer everyone who disputes with him and defeat him with the ultimate tests. This name is useful for those disciples while they are in the abode of the repression of the nafs and the obstruction of earthly passions."}}, {"index": 16, "name": "Al Wahhab", "arabic": "الْوَهَّاب", "meaning": "The Giver of All / The Bestower", "value": 14, "khodam": ["Haithalin", "Haithail"], "talisman": {"grid": [["27", "31", "64", "20"], ["63", "21", "26", "32"], ["22", "66", "29", "25"], ["30", "24", "23", "65"]], "grid_missing": false, "value_on_page": 14, "text": "Name has great value, makes you see how the goodness of God is distributed. Reciting it repeatedly expands provisions. Write when Saturn is in its exaltation. God will grant you everything you ask for if this is done."}}, {"index": 17, "name": "Ar Razzaq", "arabic": "الرَّزَّاق", "meaning": "The Sustainer / The Provider", "value": 308, "khodam": ["Yahwail"], "talisman": {"grid": [["Q", "A", "ZZ", "R"], ["15", "199", "197", "4"], ["198", "16", "3", "98"], ["2", "99", "101", "13"]], "grid_missing": false, "value_on_page": 308, "text": "One of the chants of Archangel Michael. Write this square while the moon is at its peak. Doing so, God makes it easier for them to obtain food and what God has separated to sustain him. To all who chant this God makes it easy for one to obtain food and drink."}}, {"index": 18, "name": "Al Fattah", "arabic": "الْفَتَّاح", "meaning": "The Opener / Opener of the Heart", "value": 489, "khodam": ["Lahyail", "Tamkhayail"], "talisman": {"grid": [["H", "A", "TT", "F"], ["81", "799", "2", "7"], ["3", "10", "78", "798"], ["797", "79", "9", "4"]], "grid_missing": false, "value_on_page": 489, "text": "Composed by the secret of harmonization and it’s bearer will not be disturbed by any matter without a door being opened to solve it. Whoever performs this chant of this name, God opens a door to which he directs his attention. It’s chant is useful to those who walk the path in spiritual degrees and to those who attain Union in the later degrees."}}, {"index": 19, "name": "Al 'Aliim", "arabic": "الْعَلِيم", "meaning": "The Knower of All / The Omniscient", "value": 150, "khodam": ["Lathfayail", "'Ainiyail"], "talisman": {"grid": [["M", "I", "L", "A"], ["29", "71", "39", "11"], ["72", "32", "8", "38"], ["9", "37", "73", "31"]], "grid_missing": false, "value_on_page": 150, "text": "Engrave this on a sheet of solid Mercury when Mercury is at its apogee. God makes them express themselves with wisdom and teaches them the sapiential subtleties of mystical knowledge. Those who arrange it in a magic square on a silver plate when Jupiter is at its apogee, obtains the understanding of what is contained in the religious sciences. To the one who chants this name, God puts knowledge of the subtlest aspects of the sciences and their most hidden secrets. In this Name resides an extraordinary secret for the lords of the Ministry. And it is that the creatures humble themselves before the one who understands its secret. The rest of the worlds are at their disposal, their control in the universe is strengthened and God delivers him from all misfortunes and spares them from all that displease God. One who chants this, learns that which he did not know and wisdom is made manifest in his words."}}, {"index": 20, "name": "Al Qaabidh", "arabic": "الْقَابِض", "meaning": "The Constrictor / The Restrainer", "value": 903, "khodam": ["Faidhayail"], "talisman": {"grid": [["225", "228", "232", "218"], ["231", "219", "224", "229"], ["220", "234", "226", "223"], ["227", "222", "221", "233"]], "grid_missing": false, "value_on_page": 903, "text": "Compose it on a square engraved on a lead tablet when Saturn is in his exaltation and recites it the number of times of its numerical value and finally says “My God, suppress the heart and interior of so and so” He attended your request quickly. But if it is an evil person or he has doubts when invoking, it will happen to him. This name belongs to the invocations of Azrail. Since it resides the secret to seize the spirits. Whoever chants this name are dominated by majesty and reverential Fear, without tolerating the company of anyone."}}, {"index": 21, "name": "Al Baasith", "arabic": "الْبَاسِط", "meaning": "The Reliever / The Spreader", "value": 72, "khodam": ["Basthayail", "Bathyail"], "talisman": {"grid": null, "grid_missing": true, "value_on_page": 72, "text": "Whoever recites this name and this hidden mystery while being frightened finds security. And if he is grieved he rejoices. Whoever engraves it on a stamp in the early hours of Friday increases their joy and delight. Worry and anguish disappear, everyone who sees it feels affection for the caster. If it’s chanting is performed by one with a sincere spiritual condition, God extends before him his physical and spiritual sustenance and revives their heart with the spirit of divine knowledge. This name is one of the recitations of the angel Raphael. For in Raphael is the mystery of resuscitation is reflected, in the same way the divine name that means “Who shortens or restricts” is manifested in the mystery of death."}}, {"index": 22, "name": "Al Khaafid", "arabic": "الْخَافِض", "meaning": "The Abaser", "value": 1481, "khodam": ["'Aikayail", "Lamyail", "Mar'akyail"], "talisman": {"grid": [["D", "F", "A", "KH"], ["599", "2", "79", "801"], ["78", "798", "602", "3"], ["4", "601", "799", "77"]], "grid_missing": false, "value_on_page": 1481, "text": "Great essence has a magic square of great value. Useful to curse a sinner and to exterminate a wicked one."}}, {"index": 23, "name": "Ar Rafi'", "arabic": "الرَّافِع", "meaning": "The Exalter", "value": 351, "khodam": ["Marqayail"], "talisman": {"grid": [["I", "F", "A", "R"], ["199", "2", "79", "71"], ["78", "68", "202", "3"], ["4", "201", "69", "77"]], "grid_missing": false, "value_on_page": 351, "text": "Whoever chants the divine name, God elevates and exalts their mention among creatures. And if they are endowed with a correct Path and Harmonization. They are inspired with righteousness in all his activities."}}, {"index": 24, "name": "Al Muizz", "arabic": "الْمُعِزّ", "meaning": "The Bestower of Honors", "value": 117, "khodam": ["Ramthayail"], "talisman": {"grid": [["22", "42", "44", "16"], ["32", "28", "26", "38"], ["24", "36", "34", "30"], ["46", "18", "20", "40"]], "grid_missing": false, "value_on_page": 117, "text": "This is a resplendent Name. Everyone who is despised becomes magnified and everyone who is ignored becomes visible by realizing this chant. It lies in the strengthening of aspiration and the help to free oneself from natural hindrances. He who harmonizes it in a magic square and carries it with him is loved by all people and drives away every sinful tyrant and every rebellious demon. For it is one of the most sublime invocations of the believers. And you should know that if the servile person undertakes its chant, he is magnified and if the person with weak aspiration undertakes it. Their spirit is strengthened and God helps them with perpetual strength and exalted magnificence. So that he is beloved by the people and drives away every sinful tyrant and rebellious demon."}}, {"index": 25, "name": "Al Muzill", "arabic": "الْمُذِلّ", "meaning": "The Humiliator", "value": 770, "khodam": ["Ahjafil"], "talisman": {"grid": [["157", "160", "333", "‘Alim"], ["332", "151", "156", "161"], ["152", "335", "158", "155"], ["159", "154", "153", "334"]], "grid_missing": false, "value_on_page": 770, "text": "Whoever undertakes this chant of this Name of sublime essence. God makes the mighty and the people humbled before them whom God wills. This chant is very convenient for the one who cannot master his beast of burden or cannot deal with any of the creatures. Whoever undertakes the chant of this name, let him do so after fasting for three days. The last of which is on a Thursday. Then he shall keep fasting on Friday night and pray two rakats both with the fatiha. And at the time of prostration in each of them recite this divine name one hundred times. And you should know that whoever recites it with the purity of the mystical moment and the attention of the spiritual impetus. The strength that resides in them is granted, but they will not achieve anything if sincerity does not take place."}}, {"index": 26, "name": "As Sami'", "arabic": "السَّمِيع", "meaning": "The Hearer of All", "value": 180, "khodam": ["Fanjail", "Qathyail"], "talisman": {"grid": [["I", "I", "M", "S"], ["39", "61", "69", "11"], ["62", "42", "8", "68"], ["9", "67", "63", "41"]], "grid_missing": false, "value_on_page": 180, "text": "The Name of sublime essence is very useful if its chant is undertaken at the end of every invocation. For whoever recites it continuously at that time is heard. It is one of the excellent recitations that he who performs its continuously never finds his invocation rejected. Whoever composes it in magic square while the moon is at its apogee while performing its chant. Obtains that his words are always heard. And hence the invocation is useful for orators and preachers."}}, {"index": 27, "name": "Al Bashiir", "arabic": "الْبَصِير", "meaning": "The Seer of All", "value": 302, "khodam": ["Kharthayail", "Harthayail", "Da'yhaitail"], "talisman": {"grid": [["R", "I", "S", "B"], ["89", "3", "199", "11"], ["4", "92", "8", "198"], ["9", "197", "5", "91"]], "grid_missing": false, "value_on_page": 302, "text": "Whoever undertakes the chant of this name, God grants insight into matters. And if they are in a sincere spiritual condition. No matter concerning the earthly will be hidden from them."}}, {"index": 28, "name": "Al Hakam", "arabic": "الْحَكَم", "meaning": "The Judge", "value": 68, "khodam": ["Hamthayail", "Khathyail"], "talisman": {"grid": [["H", "28", "30", "B"], ["18", "14", "12", "24"], ["10", "22", "20", "16"], ["32", "D", "W", "26"]], "grid_missing": false, "value_on_page": 68, "text": "The name has a magnificent square. Whoever performs the chant of this name of sublime essence sees his orders fulfilled. So this chant is very useful for judges and rulers and whoever invokes this sublime Name to curse an evil person is punished on the spot."}}, {"index": 29, "name": "Al Adil", "arabic": "الْعَدْل", "meaning": "The Just", "value": 104, "khodam": ["Hamyail"], "talisman": {"grid": [["17", "37", "39", "11"], ["27", "23", "21", "33"], ["19", "31", "29", "25"], ["41", "13", "15", "35"]], "grid_missing": false, "value_on_page": 104, "text": "Whoever invokes this sublime name to curse some wicked person, they are punished on the spot."}}, {"index": 30, "name": "Al Lathif", "arabic": "اللَّطِيف", "meaning": "The Subtle One", "value": 129, "khodam": ["'Athfayail"], "talisman": {"grid": [["F", "I", "T", "L"], ["31", "8", "11", "79"], ["12", "82", "28", "7"], ["6", "29", "81", "13"]], "grid_missing": false, "value_on_page": 129, "text": "The name of marvellous essence of sublime power and quick in response is very useful in relieving restlessness in times of distress and its chant serves well the prisoners and the imprisoned. And also whoever suffers intense pain, and to him who is overpowered by the dominance of natural appetites and habits and strives in its chant. God makes it easy for them to shed them and purify themself. Whosoever performs this chant having some kind of ailment in his body or soul, God causes that pain to cease during recitation. And whoever recites it, finding his soul a great restlessness, sees that matter represented in his imagination. And if he continues with thai chant while perceiving that idea, he witnesses how it is resolved and erased. Without a single detail remaining to cause him fear."}}, {"index": 31, "name": "Al Khabir", "arabic": "الْخَبِير", "meaning": "The All-Aware", "value": 812, "khodam": ["'As'ayail", "Af'ayail", "Athyail", "Da'qayail"], "talisman": {"grid": [["R", "I", "B", "KH"], ["599", "3", "9", "200"], ["8", "198", "602", "4"], ["4", "601", "199", "7"]], "grid_missing": false, "value_on_page": 812, "text": "The High Name and this resplendent secret is very useful for those who want to know the hidden part of some matter, unveiling itself in their dreams or in their vigil. And you should know that those who undertake its chant for seven days come into contact with a spirituality that will inform them of everything they want, such as what happened that year. The news related to the king, or those hidden things that nobody knows about."}}, {"index": 32, "name": "Al Haliim", "arabic": "الْحَلِيم", "meaning": "The Forbearing", "value": 88, "khodam": ["Jahthayail"], "talisman": {"grid": [["M", "I", "L", "H"], ["5", "33", "11", "39"], ["12", "38", "6", "32"], ["31", "7", "41", "9"]], "grid_missing": false, "value_on_page": 88, "text": "The name has a magic square of enormous value. Whoever pronounces this name of sublime essence in the presence of a powerful person who is angry, will cause their anger to subside. In the same way as that of any other angry person. And those who compose it in a square when the moon is at its apogee and carry it with them, their character becomes benevolent, their soul ennobled. People desire their friendship and they are safe from evils and worries in times of trouble. This is one of the Names whose value only the Gnostics come to estimate. And whoever performs his constant recitation, gets what they wants through persuasion. They try to understand that this is one of the Names to which Muhammad attached special importance and that is why he is the source of security (Amana) of His companions in this life and in the hereafter. And he is also the source of peace for his people in this life, that is why his supplication to God was: “My God, guide my people, for they know not”. And that is the reason why the Prophet’s name is equivalent. In the value of it’s written letters to his name Aman."}}, {"index": 33, "name": "Al Aziim", "arabic": "الْعَظِيم", "meaning": "The Magnificent / Supreme Glory", "value": 1020, "khodam": ["Harfathyail", "Qanyail"], "talisman": {"grid": [["168", "160", "377", "164", "151"], ["162", "154", "166", "158", "380"], ["156", "378", "165", "152", "169"], ["155", "167", "159", "376", "163"], ["379", "161", "153", "170", "157"]], "grid_missing": false, "value_on_page": 1020, "text": "Whoever undertakes the chant of this red sulfur and this supreme lode stone, God grants constant glory and magnificence in the eyes of the people. Eclipsing those who rival him in gravity, And if he is endowed with a sincere spiritual condition and total attention, he witnesses the Decree of God occupying beings. So that he perceives the Decree in every creature God knows better. And you must know, God grants constant magnificence, he is loved by all who see him and becomes important to others."}}, {"index": 34, "name": "Al Ghafur", "arabic": "الْغَفُور", "meaning": "The Forgiver and Hider of Faults", "value": 1286, "khodam": ["Hahyail"], "talisman": {"grid": [["R", "U", "F", "G"], ["79", "1001", "199", "7"], ["1002", "82", "4", "198"], ["5", "197", "1003", "81"]], "grid_missing": false, "value_on_page": 1286, "text": "Whoever performs the chant of this name, God protects them from what they fear, being in his custody. Its chant is indicated for those repentant who are overwhelmed by melancholy, or for those who want to know some secret of travelers. And you must know, God help us to obey him! That in this Name resides an extraordinary secret to appease the wrath of kings, since whoever is hated by any of them, if he constantly recites it and goes before his presence, will be at risk, save from his wickedness and appease his wrath."}}, {"index": 35, "name": "Ash Syakur", "arabic": "الشَّكُور", "meaning": "The Rewarder of Thankfulness", "value": 526, "khodam": ["'Athfayail"], "talisman": {"grid": [["R", "U", "K", "S"], ["19", "301", "199", "7"], ["302", "22", "4", "198"], ["5", "197", "303", "21"]], "grid_missing": false, "value_on_page": 526, "text": "To the one who performs the chant of this name. The Truth and the creation thank them for their good deeds and help them to perform the benevolent deeds they desire. Through its chant divine favors are reaffirmed and those who have turned away from them are brought back. This name resides in secrets for the masters of visionary revelations, who witness them as their Realization takes place."}}, {"index": 36, "name": "Al 'Aliy", "arabic": "الْعَلِيّ", "meaning": "The Highest", "value": 110, "khodam": ["'Athyail"], "talisman": {"grid": [["40", "10", "900", "70", "10", "30", "70"], ["900", "70", "10", "30", "70", "40", "10"], ["10", "30", "70", "40", "10", "900", "70"], ["70", "40", "10", "900", "70", "10", "30"], ["10", "900", "70", "10", "30", "70", "40"], ["70", "10", "30", "70", "40", "10", "900"], ["30", "70", "40", "10", "900", "70", "10"]], "grid_missing": false, "value_on_page": 110, "text": "Whoever performs the chant of this name, God honors them to the point where they do not have to humble themselves before anyone other than God. They are loved by everyone that sees them. If you are endowed with a good spiritual condition, God reaffirms the user with God’s help. They are endowed with the eloquence of wisdom and are made aware of the most subtle details of science. And you should know that a certain teacher, said whoever surrenders to this chant, God extols their power, elevates their honour, is loved by all, whoever is hostile to them submits to them. And perceives in the course of his life the dignity and in himself the superiority. And in it resides an extraordinary secret for teachers, sages and students of elevated sciences and sublime matters. If the “exalted” (Al- azim) is added to this name, it becomes one of the most magnificent invocations and one of the most perfect mysteries. And you should know that who harmonizes in a square both names, engraving it in a gold seal that he will carry with him and perfuming it with aloe stick and amber. Whoever sees them really bows before them."}}, {"index": 37, "name": "Al Kabiir", "arabic": "الْكَبِير", "meaning": "The Greatest", "value": 232, "khodam": ["Af'ayail"], "talisman": {"grid": [["R", "I", "B", "K"], ["19", "3", "9", "201"], ["8", "198", "22", "4"], ["5", "21", "199", "7"]], "grid_missing": false, "value_on_page": 232, "text": "This square is highly effective. Whoever performs the continuous chant of this name, everything becomes insignificant to them. And everyone who sees them loves and respects them. It is one of the recitations that are performed when appearing before kings and the powerful, because his souls are dwarfed by his greatness."}}, {"index": 38, "name": "Al Hafiiz", "arabic": "الْحَفِيظ", "meaning": "The Preserver", "value": 998, "khodam": ["Haryail"], "talisman": {"grid": [["Z", "I", "F", "H"], ["7", "81", "9", "901"], ["12", "902", "6", "78"], ["79", "5", "903", "11"]], "grid_missing": false, "value_on_page": 998, "text": "Whoever performs the continuous chant of this name during a journey, God protects them until they return home and is protected in all circumstances. And you should know that this name is quick to respond when it is recited by the person who is afraid on trips. Not failing to recite it as he passes through dangerous places, because God does not allow them to be exposed to what is harmful to them. I find myself in dangerous areas where robbers and looters have surrendered to its chant. And have seen prodigious things by the work of God that no one could ever understand."}}, {"index": 39, "name": "Al Muqiit", "arabic": "الْمُقِيت", "meaning": "The Nourisher", "value": 550, "khodam": ["Qathyail"], "talisman": {"grid": [["115", "107", "119", "111", "98"], ["109", "101", "113", "105", "122"], ["103", "120", "112", "99", "116"], ["102", "114", "106", "118", "110"], ["121", "108", "100", "117", "104"]], "grid_missing": false, "value_on_page": 550, "text": "The square is of magnificent value. Whoever performs the continuous chant of this name of sublime power, becomes a temple in which Creation and Decree are erected. Making it impossible for anything he might need to be given to him, denied since it will find its basis in it. It is one of the recitations of the people of the Union who practise long fasts, because by reciting it constantly they don not feel hungry."}}, {"index": 40, "name": "Al Hassiib", "arabic": "الْحَسِيب", "meaning": "The Accounter", "value": 80, "khodam": ["Mathyail", "Mathail"], "talisman": {"grid": [["B", "I", "S", "H"], ["9", "59", "11", "1"], ["12", "4", "6", "58"], ["57", "7", "3", "13"]], "grid_missing": false, "value_on_page": 80, "text": "God have mercy on us, that one who arranges this noble Name in a square while Venus is in its exaltation, or at the first hour of Friday in an agate stone. Then sets the stone in a ring and recites the name twenty times over it every day, whenever a person sees them. They will love them and God will make them obey them and their heart incline towards them. And for in this name lies an extraordinary secret to acquire magnificence, respect, gravity and solemnity. Whoever performs the continuous chant of this sublime Name always has provisions, their problems are solved. They are assisted in their prayers and everything they asks of God is granted, because in them resides an allusion to the Supreme Name of God. And if they constantly recite it, the accountant is never wrong in his results and is exact in his calculations, and if they continuously recite it. God frees them from that punishment that they fears, by the blessing of this exalted Name and this subtle secret."}}, {"index": 41, "name": "Al Jalil", "arabic": "الْجَلِيل", "meaning": "The Mighty / The Sublime", "value": 73, "khodam": ["Jahthayail"], "talisman": {"grid": [["18", "21", "24", "10"], ["23", "11", "17", "22"], ["12", "16", "19", "16"], ["20", "15", "13", "25"]], "grid_missing": false, "value_on_page": 73, "text": "Whoever surrenders to the chant of this name is magnified in the intuitions of the hearts and is respected by those who see him. He who engraves it on a seal at the proper time and carries it with him, subdues every mighty oppressor by it, for its effect upon that which is hidden from you is the same as that which is exerted upon that which is visible to you. Consider well what I am pointing out to you, for God grants favor to whom they will. They are the Lord of immense favour, in this name resides a splendid secret to obtain respect and glory. And whoever performs its continuous chant, no one can stare at them because of the respect they command. Every evildoer upon seeing them feels fear and respect when he finds himself in front of them. And as long as the secret Majesty resides in his heart, he will not be able to hold his gaze. So it is also very useful for combat and for the commanders of armies."}}, {"index": 42, "name": "Al Kariim", "arabic": "الْكَرِيم", "meaning": "The Generous", "value": 270, "khodam": ["Markayail"], "talisman": {"grid": [["M", "I", "R", "K"], ["21", "199", "11", "39"], ["8", "38", "22", "202"], ["201", "23", "37", "9"]], "grid_missing": false, "value_on_page": 270, "text": "Whoever continually recites this Name finds the increase in all their circumstances and God extends their favor to them in the visible and in the hidden. Since it is one of the most sublime Names, and it is very profitable for those who constantly recite it until reaching the spiritual state derived from him. In the same way, for those who write it and take it with them, God extends their sustenance. Dignifies and benefits them, since it is one of the perfection of their domain, the breadth of its scope and the diffusion and extension of its subtler parts through total integrity and perfection on all levels."}}, {"index": 43, "name": "Ar Raqiib", "arabic": "الرَّقِيب", "meaning": "The Watchful One", "value": 312, "khodam": ["Shamshamaail"], "talisman": {"grid": [["B", "I", "Q", "R"], ["199", "101", "9", "3"], ["12", "4", "198", "98"], ["99", "197", "5", "11"]], "grid_missing": false, "value_on_page": 312, "text": "Whoever surrenders to this chant of this sublime name finds themselves protected in all his acts and circumstances. It has a magic square of enormous value and sublime essence that will be composed when the moon is at its peak.Since it’s bearer will find shelter and protection in the visible and the hidden, And you know that if his name “The Guardian” is recited 4440 times day for forty days, during which fasting, ritual purity and total aspiration will be maintained until being dominated by a spiritual state derived from it. The angels of the name glorify God together with them. And if he enters a place where there is a talisman, it dissolves and nullifies its effects. This name has a magical square of enormous value and sublime essence that will be composed when the moon is at its apogee. For its bearer will find shelter and protection in the visible and the hidden."}}, {"index": 44, "name": "Al Mujib", "arabic": "الْمُجِيب", "meaning": "The Responder to Prayer", "value": 55, "khodam": ["Hathyail", "Hathbail"], "talisman": {"grid": [["Ahad", "16", "20", "6"], ["Wahid", "7", "12", "17"], ["8", "22", "14", "Huwa"], ["15", "10", "9", "21"]], "grid_missing": false, "value_on_page": 55, "text": "This resplendent name and this supreme secret is very useful to obtain the answer in invocations. And it is indispensable that it be added to all the names with which one intends to pray in prayer. Whoever lays it out on a magic square on a Friday while the preacher of the sermon is in the pulpit and then recites it constantly until sunset, will ask nothing of God that they do not grant them."}}, {"index": 45, "name": "Al Waasi'", "arabic": "الْوَاسِع", "meaning": "The All-Comprehending", "value": 137, "khodam": ["Thalhayail", "Thalhail"], "talisman": {"grid": [["I", "S", "A", "W"], ["5", "2", "59", "71"], ["58", "68", "8", "3"], ["4", "7", "69", "57"]], "grid_missing": false, "value_on_page": 137, "text": "Whoever surrenders to the chant of this Noble Name. God extends their sustenance, their qualities and their knowledge and makes their soul rise at the moment of their death. Since it is one of the names of sublime power for those who are aware of its value. The bearer of it will not be in any straits without finding the amplitude, and God will put in all their affairs a relief and a way out. Whoever arranges it with its separate letters in a 4x4 magic square when the moon is crescent. Invokes it after reciting the Fatiha and carries it with them. God facilitates him in difficult matters and enlarges his means of livelihood. And therein lies a wonderful secret for kings, princes, rulers and ministers. For every sovereign who recites it constantly gets his kingdom extended and his words obeyed."}}, {"index": 46, "name": "Al Hakim", "arabic": "الْحَكِيم", "meaning": "The Perfectly Wise", "value": 76, "khodam": ["Dardayail"], "talisman": {"grid": [["M", "I", "K", "H"], ["7", "21", "9", "41"], ["12", "42", "6", "18"], ["19", "5", "43", "11"]], "grid_missing": false, "value_on_page": 78, "text": "Whoever surrenders to the chant of this brilliant Name and this resplendent secret: God inspires them by wisdom in the most subtle details of the sciences and teaches them the singularities of the concepts and the subtleties of the allusions. Since it is one of the names of enormous powers. Whoever arranges it in a magic square during the first hour Wednesday while Mercury is in his exaltation, writes it on a suitable material and carries it with them while they perform its chant. Being in harmony with the conducts of the wise and their habits for the divine emanation is duplicated upon him and the fountains of Wisdom flow from the caster’s heart to their tongue. But the use of this name has an indispensable condition. The purity of the soul. Quote Quran 3:164"}}, {"index": 47, "name": "Al Wadud", "arabic": "الْوَدُود", "meaning": "The Loving One", "value": 20, "khodam": ["Haihalin"], "talisman": {"grid": null, "grid_missing": true, "value_on_page": 20, "text": "Whoever undertakes the chant of this lodestone and this attractive ruby is loved by the whole world. God reaffirms affection towards them in the hearts of creatures and reaffirms their heart, for they are one of the most beautiful invocations."}}, {"index": 48, "name": "Al Majiid", "arabic": "الْمَجِيد", "meaning": "The Majestic One / The Glorious", "value": 57, "khodam": ["Rathyail"], "talisman": {"grid": [["18", "23", "16"], ["17", "19", "21"], ["22", "15", "20"]], "grid_missing": false, "value_on_page": 57, "text": "Reciting this name is very profitable for kings, their kingdoms are enlarged upon constant recitation. It is also useful for leaders and their successors. Those who surrender to the chant of this name, who are in a sincere spiritual condition, God helps them to do what is right, revives their spirit with condition. God helps them do what is right, revives their spirit with the light of mystical knowledge. Strengthens its interior with the subtleties of secrets and provides it with the sustenance without being able to perceive it. The magic square of thai name has the treasures hidden in the earth made visible and secrets contained in the symbols are discovered."}}, {"index": 49, "name": "Al Ba'ith", "arabic": "الْبَاعِث", "meaning": "The Resurrector", "value": 573, "khodam": ["Yakhthayail"], "talisman": {"grid": [["143", "146", "149", "135"], ["148", "136", "142", "147"], ["137", "151", "144", "141"], ["145", "140", "138", "150"]], "grid_missing": false, "value_on_page": 573, "text": "This name and this glittering secret is beneficial to the person whose resolve to undertake some matter has weakened. And whoever performs its chant is prompted to do good. He said a certain sage said that it is for the reception of life and health in the bodies as well as for the conservation of vital forces. If you want the same, wear clean clothes, perfume yourself with the aroma of the aloe sticks and the carnation. Reciting the name in a state of abstinence and purity of the heart until you obtain a spiritual state derived from it. Because God will really provide you with life force and will make your will towards devoted actions. Whoever engraves this name on a lead plate in the first hour of saturday, then recipes the name four thousand and eleven times while staring at its shape and then says “Oh Saturn, I order you such and such thing” because really that will happen quickly."}}, {"index": 50, "name": "Ash Shahiid", "arabic": "الشَّهِيد", "meaning": "The Witness", "value": 319, "khodam": ["Nuryail"], "talisman": {"grid": [["M", "YS", "TH", "KHY’S"], ["13", "196", "39", "71"], ["197", "16", "68", "38"], ["69", "37", "198", "15"]], "grid_missing": false, "value_on_page": 319, "text": "This name has a magic square of enormous value and it is one of the excellent invocations. A certain wise man said that it is very useful for one who wishes to attain the degree of martyrdom. Whoever performs the continuous chant of this great name obtains as fruit of the Observation in their spiritual retreat and they are possessed of a state of harmonization, that brings about the immersion of his soul in the baptism of Unity and temperance. So that he is safe from excess and immoderation in the temperaments of himself."}}, {"index": 51, "name": "Al Haqq", "arabic": "الْحَقّ", "meaning": "The Truth", "value": 108, "khodam": ["Sharfayail"], "talisman": {"grid": [["AWWAL", "63", "65", "ILAH"], ["53", "49", "47", "59"], ["45", "57", "55", "51"], ["MUHIT", "39", "41", "KAFI"]], "grid_missing": false, "value_on_page": 108, "text": "Whoever performs the continuous chant of this Name of powerful essence. God gives them firmness in the acts of obedience, makes the realities of things to be discovered before them, makes them aware of the most hidden aspects of the mysteries, makes hates lies and makes your words irrefutable and elevated. It is one of the Names of sublime power, because with it God reaffirms the believers in their faith. Who makes up his square, the ascendant being one of the fixed zodiac signs on some machinery in which he wants to fix an object or piece or make it resistant, since God fixes it firmly. This will take place after reciting the Name until a spiritual condition derived from it seizes the subject of the ritual. And it will be written on the four sides of the square. “And what is beneficial to men remains on earth” (Quran 13:17)."}}, {"index": 52, "name": "Al Wakil", "arabic": "الْوَكِيل", "meaning": "The Trustee", "value": 66, "khodam": ["Kahyail"], "talisman": {"grid": [["TAYYIB", "26", "WAHID"], ["HADI", "HABIB", "24"], ["25", "HAYY", "TABIB"]], "grid_missing": false, "value_on_page": 66, "text": "Whoever performs this continuous chant of this name, God fills and enriches them in such a way that they will not need to procure means of subsistence. Being provided without limitation, and if he is endowed with a sincere spiritual condition, he feeds on the Self."}}, {"index": 53, "name": "Al Qawi", "arabic": "الْقَوِيّ", "meaning": "The Possessor of All Strength", "value": 116, "khodam": ["Muthiyail"], "talisman": {"grid": [["31", "34", "37", "24"], ["36", "25", "30", "35"], ["26", "39", "32", "29"], ["33", "28", "27", "38"]], "grid_missing": false, "value_on_page": 116, "text": "Whoever invokes this Name of enormous value repeatedly acquires strength to bear the visible and interior burdens. Their spirit is strengthened and he acquires capacity for anything, as it is one of the recitations of the angel Azrail. And you should know that whoever performs his continuous chant, will not run out of strength in the middle of a journey. As long as he continues to recite it and carry its magic square."}}, {"index": 54, "name": "Al Matin", "arabic": "الْمَتِين", "meaning": "The Forceful One", "value": 500, "khodam": ["Qashrayail", "Qashayail"], "talisman": {"grid": [["N", "I", "T", "M"], ["399", "41", "49", "11"], ["42", "402", "8", "48"], ["9", "47", "43", "401"]], "grid_missing": false, "value_on_page": 500, "text": "Whoever surrenders to the chant of this Name of enormous value will not weaken their forces in any matter that is arduous and exhausting. It’s chant is convenient for someone who fears that their strength will fail when they undertake some matter. And if the name “The Strong” is added to it, whoever bears the weight of great loads will obtain its effect immediately. And you should know that whoever invokes him continuously until they master a spiritual condition derived from it. Will really be respected and will be endowed with strength, courage, authority, and magnificence, having in it an extraordinary secret to subdue the will of kings."}}, {"index": 55, "name": "Al Waali", "arabic": "الْوَالِي", "meaning": "The Governor / Nearest Friend", "value": 47, "khodam": ["Karyail", "Karbayail", "Ahyail"], "talisman": {"grid": [["13", "16", "21", "6"], ["20", "7", "12", "17"], ["8", "23", "14", "11"], ["15", "10", "9", "22"]], "grid_missing": false, "value_on_page": 46, "text": "Whoever surrenders to the chant of this glittering name and this resplendent secret is under the protection of God and the stands beside them. For it is one of the recitations of the angels of the lofty presence, who are called cherubim. Whoever constantly performs its chant finds themselves realized in its meaning. Which is the suppression of the mediators [between God and the realized] is reaffirmed in the spiritual abode of Friendship. And you know that all the conditions of the creatures that he wishes to know are revealed to the ones who performs its chant."}}, {"index": 56, "name": "Al Hamiid", "arabic": "الْحَمِيد", "meaning": "The Praised One", "value": 72, "khodam": ["Bathyail"], "talisman": {"grid": [["15", "18", "21", "8"], ["20", "9", "14", "19"], ["10", "23", "16", "13"], ["17", "12", "11", "22"]], "grid_missing": false, "value_on_page": 62, "text": "Whoever performs the constant chant of this name is praised for their qualities, thanked for their acts and exalted by all people. Whoever writes it the number of times its numerical value in a container and gives it to drink to those who suffer from illness, God makes them heal. And you should know that the one who realizes themself with this name is of praiseworthy temperament, and the one who fully reveals its meaning is the most praiseworthy person of all."}}, {"index": 57, "name": "Al Muhshi", "arabic": "الْمُحْصِي", "meaning": "The Appraiser", "value": 148, "khodam": ["Qahthayail"], "talisman": {"grid": [["Y", "S", "H", "M"], ["43", "5", "89", "11"], ["88", "12", "42", "6"], ["7", "41", "9", "91"]], "grid_missing": false, "value_on_page": 148, "text": "Whoever performs the continuous chant of this Name of sublime essence. God makes them feel the effects of Observation."}}, {"index": 58, "name": "Al Mubdi'", "arabic": "الْمُبْدِئ", "meaning": "The Originator", "value": 56, "khodam": ["Kahyail"], "talisman": {"grid": [["8", "13", "34", "1"], ["33", "2", "7", "14"], ["3", "36", "11", "6"], ["12", "5", "4", "35"]], "grid_missing": false, "value_on_page": 56, "text": "Whoever invokes this luminous Name continuously, the hidden aspects of things end up being revealed to them. God grants the gift of expressing themselves with wisdom and everything that thanks to them happens to any person will be whatever they wish. Since they are one of the glorious names for whoever wants this goal in the world of the being to be fulfilled. Whoever undertakes its chant makes their actions correct and lasts and this chant is useful for whoever starts something, and you must know, God guide me, That whoever surrenders to this chant becomes familiar with the resplendent sciences, speaks with wisdom and expresses himself through symbols."}}, {"index": 59, "name": "Al Mu'id", "arabic": "الْمُعِيد", "meaning": "The Restorer", "value": 124, "khodam": ["Khashail", "Hafyail"], "talisman": {"grid": [["D", "I", "U", "M"], ["69", "41", "3", "11"], ["42", "72", "8", "2"], ["9", "1", "43", "71"]], "grid_missing": false, "value_on_page": 124, "text": "Whoever undertakes the recitation of this noble Name gets all that is corrupt back to its proper state and brings back all that is gone. And if it is arranged in a square, the ascendant being one of the transient zodiacal signs. It is hung in the wind and the subject of the ritual remains all night long reciting the Name for the purpose of bringing back a fugitive or one who left on a journey. For such a person returns to the place from which they left. God willing, and a certain sage said that he who recites it constantly brings back to this memory all that they forget."}}, {"index": 60, "name": "Al Muhyi", "arabic": "الْمُحْيِي", "meaning": "The Giver of Life", "value": 68, "khodam": ["Karyail"], "talisman": {"grid": [["16", "19", "24", "9"], ["23", "10", "15", "20"], ["11", "26", "17", "14"], ["18", "13", "12", "25"]], "grid_missing": false, "value_on_page": 68, "text": "The name has a magic square known to the lords of secrets. Whoever invokes this resplendent Name continuously, God revives them with the spirit of oneness. And thereby gives life to everything, for it is one of the recitations of angel Raphael. And you should know that whoever performs this chant of this name, God revives their heart and makes the strength of his interior manifest on his exterior. Since in them there is a bond that unites them to God’s name “The living” Who ever engraves it on a steel seal at the time of Friday prayer and carriest it with them. God revitalizes their value and their memory. Magnifies their power and the person sees through the grace of God what he is unable to describe."}}, {"index": 61, "name": "Al Mumit", "arabic": "الْمُمِيت", "meaning": "The Taker of Life", "value": 490, "khodam": ["Tar'athyail"], "talisman": {"grid": [["103", "95", "107", "99", "86"], ["97", "89", "101", "93", "110"], ["91", "108", "100", "87", "104"], ["90", "102", "94", "106", "98"], ["109", "96", "88", "105", "92"]], "grid_missing": false, "value_on_page": 490, "text": "The name is of a grandiose nature for whoever wants to put an evil person to death and wants to exterminate sinners. Since everyone who constantly recites it while cursing an evil person gets them killed on the spot. And it has a magnificent influence to attenuate impure desires. Whenever someone undertakes its chant until they are seized by a spiritual state derived from it, and after that he mentions the Name of the person whose death he wishes, God causes them to die immediately."}}, {"index": 62, "name": "Al Hayy", "arabic": "الْحَيّ", "meaning": "The Ever-Living One", "value": 17, "khodam": ["Jahthayail", "Dardayail"], "talisman": {"grid": [["25", "28", "31", "HY"], ["30", "19", "24", "29"], ["20", "33", "26", "23"], ["27", "22", "21", "32"]], "grid_missing": false, "value_on_page": 18, "text": "Whoever constantly performs the chant of this name of great value until they are in harmony with the spirits. Increases in their subsistence in the terrestrial world and God revives their heart with the spirit of Oneness. It is one of the recitations of the angel Gabriel."}}, {"index": 63, "name": "Al Qayyum", "arabic": "الْقَيُّوم", "meaning": "The Self-Existing One", "value": 156, "khodam": ["Jahthayail"], "talisman": {"grid": [["M", "U", "Y", "Q", "HY"], ["52", "39", "19", "14", "50"], ["2", "41", "Allah", "17", "48"], ["47", "43", "15", "20", "49"], ["33", "45", "64", "23", "9"]], "grid_missing": false, "value_on_page": 156, "text": "The Name the subsistent (Qayyum) is the clear expression of the realm of his uniqueness encompassing each of His names. Each visible aspect of Creation, each hidden aspect of his decree and every world in between. Whoever performs this chant of this sublime name, God sustains them internally and externally and if he performs it. They are the possessor of a sincere spiritual state, because God makes them the pillar that sustains all things. They have a magic square of enormous value and well known to the lords of arrangement."}}, {"index": 64, "name": "Al Waajid", "arabic": "الْوَاجِد", "meaning": "The Finder", "value": 14, "khodam": ["Hathyail"], "talisman": {"grid": [["DAL", "JIM", "ALIF", "WAW"], ["110", "14", "34", "54"], ["15", "113", "51", "33"], ["52", "32", "16", "112"]], "grid_missing": false, "value_on_page": 14, "text": "Whoever surrenders to the chant of the name of great power. There will be nothing that they cannot find if that is their purpose. And with that recitation, the travelers of the path find in their souls the knowledge of the spiritual rapture. And whoever performs their continued chanting until seized by a spiritual condition derived by it. Finds within themselves what neither science nor visible signs can make them known. And reaffirms their steps in the domain of delicious knowledge."}}, {"index": 65, "name": "Al Maajid", "arabic": "الْمَاجِد", "meaning": "The Glorious", "value": 57, "khodam": ["Raqyail", "Rathyail"], "talisman": {"grid": [["DAL", "MUJID", "KAFI", "MALIK"], ["110", "91", "34", "54"], ["92", "113", "51", "33"], ["52", "32", "93", "112"]], "grid_missing": false, "value_on_page": 48, "text": "If a king undertakes the chant of this name. Their kingdom is enlarged. Their words are obeyed and the hearts of their subjects sympathize with them unanimously and it has a noble magic square composed of the values of its letter names."}}, {"index": 66, "name": "Al Wahid", "arabic": "الْوَاحِد", "meaning": "The Only One", "value": 19, "khodam": ["Lathyail"], "talisman": {"grid": null, "grid_missing": true, "value_on_page": null, "text": null}}, {"index": 67, "name": "Al Ahad", "arabic": "الْأَحَد", "meaning": "The One", "value": 13, "khodam": null, "talisman": {"grid": [["4", "8", "1", "6", "4", "8", "1"], ["1", "6", "4", "8", "1", "4", "8"], ["4", "8", "1", "4", "8", "1", "6"], ["1", "4", "8", "1", "6", "4", "8"], ["8", "1", "6", "4", "8", "1", "4"], ["6", "4", "8", "1", "4", "8", "1"], ["8", "1", "4", "8", "1", "6", "4"]], "grid_missing": false, "value_on_page": 13, "text": "Whoever undertakes the chant of this name has an aversion to abundance or multiplicity. In it resides an extraordinary secret for those who desire the sterility of a man or woman. And it is one of the recitations indicated for notables and rulers. Said a certain saint to whom God facilitated the achievement of his objectives. “It is one of the Names closest to the Name of the sanctified essence, and for this reason it appears at the end of Surah 112:4. And if the Name “Who gathers” is added to it, then it is one of the most sublime and glorious recitations. And to whom God constantly recites it, reveals the secrets of Oneness. And who harmonically arranges both names on a sheet on a Sunday. At the time of sunrise, being oriented towards the Qiblah. In a state of ritual purity and while reciting both Names. And after that hides it under their turban God provides you with magnificence, respect dignity and greatness”"}}, {"index": 68, "name": "Ash Shamad", "arabic": "الصَّمَد", "meaning": "The Satisfier of All Needs", "value": 134, "khodam": ["Nuryail"], "talisman": {"grid": [["Q", "D", "SA", "SAMAD"], ["90", "135", "99", "5"], ["136", "93", "2", "98"], ["3", "97", "137", "92"]], "grid_missing": false, "value_on_page": 134, "text": "Whoever undertakes the chant of this Sublime Name makes their dependence on created beings insignificant. And this chant is very convenient for those who practise asceticism and abstinence. To counteract those needs that are proper to man such as eating, sleeping etc. And if it is constantly recited by one who is in a sincere spiritual condition, it causes the needs of creatures to fall upon them. And you should know that Al-Samad is a very convenient chant for those who base their spiritual practices on fasting. Because whoever does that will not feel hungry at all, as long as they do not introduce the chant of this name to another."}}, {"index": 69, "name": "Al Qadir", "arabic": "الْقَادِر", "meaning": "The All Powerful", "value": 305, "khodam": ["Hathayail"], "talisman": {"grid": [["R", "D", "A", "Q"], ["57", "48", "88", "112"], ["46", "115", "54", "90"], ["2", "138", "162", "3"]], "grid_missing": false, "value_on_page": 305, "text": "Whoever undertakes the chant of this name, obtains the ability to make what they want to make manifest appear, And in it resides a wonderful secret to spiritual strength and bodily health."}}, {"index": 70, "name": "Al Muqtadir", "arabic": "الْمُقْتَدِر", "meaning": "The Creator of All Power", "value": 744, "khodam": ["Jahfayail"], "talisman": {"grid": [["R", "D", "T", "Q", "M"], ["98", "38", "203", "2", "403"], ["5", "401", "101", "36", "201"], ["39", "199", "3", "404", "99"], ["402", "102", "37", "202", "1"]], "grid_missing": false, "value_on_page": 744, "text": "The noble name has a 5x5 square and is of enormous power. Whoever engraves them in a ring and wears it, will be clothed with a solemnity that everyone will perceive and even themselves will be able to perceive. So that every powerful and impious person will feel fear at the sight of them. As if they feel the divine majesty overwhelming their back while observing whoever is accompanied by it. Whoever surrenders to the chant of this glorious name, God facilitates all their actions. And this chant is indicated for the masters of trades and for the employees in artisan works. Also for anyone who wishes to entrust the work to their subordinates."}}, {"index": 71, "name": "Al Muqaddim", "arabic": "الْمُقَدِّم", "meaning": "The Expediter / The Foremost", "value": 184, "khodam": ["Qa'yail"], "talisman": {"grid": [["M", "DD", "Q", "M"], ["99", "41", "39", "9"], ["42", "102", "6", "38"], ["7", "37", "43", "101"]], "grid_missing": false, "value_on_page": 184, "text": "Whoever surrenders to the chant of this Name obtains the ability to control the forces of the world of Omnipotence. And whoever arranges it in a square, recites it the number of times of its numerical value and asks for a person to come before them. They are attended to immediately, as it is one of the secrets well kept. So be careful with it."}}, {"index": 72, "name": "Al Muakhkhir", "arabic": "الْمُؤَخِّر", "meaning": "The Delayer", "value": 846, "khodam": ["Jabrajil"], "talisman": {"grid": [["R", "KH", "W", "M"], ["5", "41", "199", "601"], ["42", "8", "598", "198"], ["599", "197", "43", "7"]], "grid_missing": false, "value_on_page": 846, "text": "The name has a magic square of magnificent power and known to lords of intuitions. Be cautious with it, as it is one of the best kept secrets and whoever performs the continued chant of this sublime name, obtains a coercive capacity to dispose of the forces of the world."}}, {"index": 73, "name": "Al Awaal", "arabic": "الْأَوَّل", "meaning": "The First", "value": 37, "khodam": ["Dardayail"], "talisman": {"grid": [["8", "11", "17", "1"], ["16", "2", "7", "12"], ["3", "19", "9", "6"], ["10", "5", "4", "18"]], "grid_missing": false, "value_on_page": 37, "text": "The Name has a noble magic square, known to the masters of spiritual control. Whoever continually performs the chant of this name manages to be one of the advantaged in divine favors. And you should know that whoever recites it continuously until they find themselves in harmony with one of their spiritual beings. They remain calm throughout their life."}}, {"index": 74, "name": "Al Aakhir", "arabic": "الْآخِر", "meaning": "The Last", "value": 801, "khodam": ["Dakhyail"], "talisman": {"grid": [["199", "202", "208", "192"], ["207", "193", "198", "203"], ["194", "210", "200", "197"], ["201", "196", "195", "209"]], "grid_missing": false, "value_on_page": 801, "text": "The name has a magic square of enormous power, which will be recognized by anyone with knowledge of the virtues peculiar to the Names and the secrets of numbers. He who assiduously performs the chant of this sublime Name survives their enemies. God makes them inherit the earth after them and makes all who are hostile to them perish. And you should know that those who constantly invoke them, God grants indescribable strength and help against enemies. And they obtain the affection and acceptance of the people. Whoever writes it on a copper plate in the first hour of Saturday with the waning moon. Or else acting with full faith and total concentration while reciting the name until perceiving its influence to the extent of their spiritual state. And then throws the plate to the fire, destroy that evil person who is the object of it or else by reciting his name for several days."}}, {"index": 75, "name": "Azh Zhahir", "arabic": "الظَّاهِر", "meaning": "The Manifest One", "value": 1106, "khodam": ["'Ahyail", "Athyail"], "talisman": {"grid": [["226", "218", "231", "222", "209"], ["220", "212", "224", "216", "234"], ["214", "232", "223", "210", "227"], ["213", "225", "217", "230", "221"], ["233", "219", "211", "228", "215"]], "grid_missing": false, "value_on_page": 1106, "text": "The name has a magic square of sublime power known by the masters of mystical illuminations for its great harmony. One who constantly performs the chant of this name, the truth makes the hidden parts of things visible. And in this way they will find the hidden treasures. One of them said that whoever engraves it on a sword and fights with it, will be the victor over their enemy. Especially if they have a truthful spiritual condition."}}, {"index": 76, "name": "Al Bathin", "arabic": "الْبَاطِن", "meaning": "The Hidden One", "value": 62, "khodam": ["Bathyail"], "talisman": {"grid": [["15", "18", "21", "8"], ["20", "9", "14", "19"], ["10", "23", "16", "13"], ["17", "12", "11", "22"]], "grid_missing": false, "value_on_page": 62, "text": "Whoever assiduously performs the chant of this name, is safe from everything that inspires fear. Their soul is calmed, their heart widens and its interior is illuminated. It has been said that whoever invokes it constantly until the angels of their plane accompany them and perform the chant with them. Then they will not enter any land without their people surrendering to them in devotion and receiving obedience from all the spiritual beings. They will be loved by all who see them and be well intentioned by all who call upon them. In it there are secrets indicated for the people of Oneness and that only they know. And whoever gathers in a square the numerical and literal secrets of the letters and their names, examines the hidden meanings of the secrets and their realities. It is one of the noblest recitations for those who perform ascetic practices: use this recitation according to the rules of such practices. God speaks the truth and shows the way."}}, {"index": 77, "name": "Al Wali", "arabic": "الْوَلِي", "meaning": "The Protecting Friend", "value": 46, "khodam": ["Ahyail"], "talisman": {"grid": [["13", "16", "21", "6"], ["20", "7", "12", "17"], ["8", "23", "14", "11"], ["15", "10", "9", "22"]], "grid_missing": false, "value_on_page": 47, "text": "Whoever surrenders to this chant of this shining name and this resplendent secret under the protection of God and is close to Him since it is one of the recitations of the angels of the elevated presence. Who are called cherubim, whoever constantly performs it’s chant finding themselves fulfilled in its meaning, which is the suppression of the mediators between God and the realized One. Reaffirms themselves in the spiritual abode of friendship."}}, {"index": 78, "name": "Al Muta'aali", "arabic": "الْمُتَعَالِي", "meaning": "The Supreme One", "value": 541, "khodam": ["Ma'yail"], "talisman": {"grid": [["L", "A", "A", "T", "M"], ["5", "69", "399", "39", "29"], ["68", "403", "38", "28", "4"], ["402", "37", "32", "3", "67"], ["36", "31", "2", "71", "401"]], "grid_missing": false, "value_on_page": 551, "text": "This noble name has a magic square of extraordinary power that is known to the lords of intuitions. Those who write it on a yellow silk canvas with saffron when the moon is at its height. And recites the name three hundred times and carries it with them, will see by the grace of God that luminous dignity and sovereign magnificence which letters are incapable of containing."}}, {"index": 79, "name": "Al Barr", "arabic": "الْبَرّ", "meaning": "The Doer of Good / The Righteous", "value": 202, "khodam": ["Fatyail", "Hafyail"], "talisman": {"grid": [["50", "52", "57", "43"], ["56", "44", "49", "53"], ["45", "59", "50", "48"], ["51", "47", "46", "58"]], "grid_missing": false, "value_on_page": 202, "text": "Whoever assiduously performs the chant of this sublime name is kindly treated in all their circumstances and gifts and benefits are multiplied in them. Whoever arranges it in a square written on a silver plate with the names that derive from it, will not ask God for anything that they do not grant it. In it resides security for the traveler, whether by land or sea. Because if they constantly invoke it, God facilitates their objectives, paves the way for them and is protected among their crew. And when the wind is unfavorable and annoying for the crew of a ship, if they continually recite it, the favorable wind reaches them. And you should know that whoever drinks wine and fornicates with women frequently. If they recite it seven hundred times every day they will end up hating all of that."}}, {"index": 80, "name": "At Tawwib", "arabic": "التَّوَّاب", "meaning": "The Guide to Repentance", "value": 409, "khodam": ["Miikhail", "Halyail"], "talisman": {"grid": [["103", "106", "110", "96"], ["109", "97", "102", "107"], ["98", "112", "104", "101"], ["105", "100", "99", "111"]], "grid_missing": false, "value_on_page": 409, "text": "Whoever constantly performs the chant of this name, God makes it easy for them to return to their starting point in any matter. In any matter, it is expedient for every traveler on the path not to cease to recite it all day and all night, and in it lies an extraordinary secret to keep flies away from the body."}}, {"index": 81, "name": "Al Muntaqim", "arabic": "الْمُنْتَقِم", "meaning": "The Avenger", "value": 680, "khodam": ["'Anyai", "Thalyail"], "talisman": {"grid": [["M", "Q", "T", "N", "M"], ["280", "71", "57", "101", "121"], ["117", "123", "0", "301", "89"], ["22", "318", "149", "140", "1"], ["171", "18", "24", "38", "379"]], "grid_missing": false, "value_on_page": 630, "text": "This name is a magic square of great essence, which is known to the possessors of the divine fear and Majesty. Whoever continuously recites this sublime name and then curses some wicked person. Is punished on the spot, for it is one of the subjugating names. And one of the recitations of Azrail."}}, {"index": 82, "name": "Al 'Afu", "arabic": "الْعَفُوّ", "meaning": "The Forgiver", "value": 156, "khodam": ["Hashyail", "Hadhyail"], "talisman": {"grid": [["37", "40", "49", "30"], ["48", "31", "36", "41"], ["32", "51", "38", "35"], ["39", "34", "33", "50"]], "grid_missing": false, "value_on_page": 156, "text": "Whoever constantly recites the resplendent Name is instilled with love for good manners from the point of view of mortality and also for indulgence. Who commits a fault and fear the punishment of a lord or another person, whoever recites this Name the number of times of the numerical value of its letters. For God will save you from what you fear with the blessing of this name."}}, {"index": 83, "name": "Ar Rauuf", "arabic": "الرَّؤُوف", "meaning": "The Clement / The Kind", "value": 286, "khodam": ["Jahyail", "Ar'ayail"], "talisman": {"grid": [["57", "54", "61", "69", "45"], ["67", "48", "55", "52", "64"], ["50", "62", "70", "46", "58"], ["49", "56", "53", "60", "68"], ["63", "66", "47", "59", "51"]], "grid_missing": false, "value_on_page": 292, "text": "This name has a square of extraordinary value, known to the masters of the esoteric senses. Whoever performs this chant this name of magnificent power, their heart is softened. Their spirit is refined, and they show compassion with the creatures of God. And when this square bearer meets a violent person, it softens their hearts. A certain sage said that whoever continually invokes this name until seized by a spiritual condition derived from it, people sympathize with their misfortune and their hearts are inclined towards them."}}, {"index": 84, "name": "Al Malikul Mulk", "arabic": "مَالِكُ الْمُلْك", "meaning": "Owner of All / King of Supreme Dominion", "value": 212, "khodam": ["Rumyail"], "talisman": {"grid": [["MLK", "AL", "LK", "MA"], ["49", "42", "89", "32"], ["43", "52", "29", "88"], ["30", "87", "44", "51"]], "grid_missing": false, "value_on_page": 211, "text": "Whoever performs this chant is of this resplendent name constantly asking for power, God grants it. And it has the square of magnificent power which is composed at the apogee of the sun. If a king constantly recites this name, they perpetuate their kingdom."}}, {"index": 85, "name": "Zul Jalali Wal Ikram", "arabic": "ذُو الْجَلَالِ وَالْإِكْرَام", "meaning": "Lord of Majesty and Bounty", "value": 1100, "khodam": null, "talisman": {"grid": [["KRAM", "WALL", "ALJLAL", "DU"], ["94", "707", "260", "39"], ["708", "97", "36", "259"], ["37", "258", "709", "96"]], "grid_missing": false, "value_on_page": 1100, "text": "This glorious, sublime and luminous name is one of the names of majesty and has come to be said to be the supreme name of God. And therefore to them who invokes it constantly God grants whatever they ask. And in the hadith it is conveyed \"persevere in invocation with ‘O lord of majesty and generosity’ “ Whoever writes it in a coffer for the first hour of Thursday, for that coffer will be protected from thieves. And whoever stares at its written form and its numerical mystery every day the number of times of the value of its letters while reciting the name; God facilitates earthly and spiritual affairs. According to what a certain shaykh affirmed."}}, {"index": 86, "name": "Al Muqsit", "arabic": "الْمُقْسِط", "meaning": "The Equitable One", "value": 209, "khodam": ["Jalhayail"], "talisman": {"grid": [["T", "S", "Q", "M"], ["99", "41", "8", "61"], ["42", "102", "58", "7"], ["59", "6", "43", "101"]], "grid_missing": false, "value_on_page": 209, "text": "To him who frequently invokes this name, the secrets of measurements are revealed. They are distinguished by impartiality and singularity, influencing both exterior and interior. They avoid the evil that resides in excess and immoderation. It is one of the glorious names to be arranged in a magic square at the moment of Mercury’s exaltation. And in it resides an extraordinary secret for those who make and work with scales."}}, {"index": 87, "name": "Al Jami'", "arabic": "الْجَامِع", "meaning": "The Gatherer", "value": 114, "khodam": ["Rafyail", "Ramyail"], "talisman": {"grid": null, "grid_missing": true, "value_on_page": 114, "text": "This glorious name is profitable for uniting scattered things, and it also belongs to the group of Mercury. Whosoever has escaped a slave or mislaid an animal, let them recite it continually for God. They will restore that, and you should know that the magic squares of composed letters are in correspondence with the body and the numerical ones with the spirit. So try to understand, this is the figure of “The Gatherer” between this numerical tertiary square and this literal quaternary square. Dispose of it with caution for it is one of the noblest secrets."}}, {"index": 88, "name": "Al Ghani", "arabic": "الْغَنِيّ", "meaning": "The Rich One", "value": 1060, "khodam": ["Ramyail"], "talisman": {"grid": [["263", "273", "274", "260"], ["268", "266", "265", "271"], ["264", "270", "269", "267"], ["275", "261", "262", "272"]], "grid_missing": false, "value_on_page": 1060, "text": "This Name has a square of great value which the seekers of the Supreme Wealth will recognize. Whosoever repeatedly, invokes this sublime name until they attain harmony with some of their spiritual entities. God causes them to have no need of that which is not Him. It is a name of great power, and its chant is of no use to those in the first spiritual degrees. While the “Enricher” is better for them. So “the Sufficient one” is one of the names of harmonization. And “the Enricher” is one of the names of Harmonization. The sufficient will be of the name of Realization."}}, {"index": 89, "name": "Al Mughni", "arabic": "الْمُغْنِي", "meaning": "The Enricher", "value": 1100, "khodam": ["Hahyail"], "talisman": {"grid": [["I", "N", "G", "M"], ["999", "41", "9", "51"], ["42", "1002", "48", "8"], ["49", "7", "43", "1001"]], "grid_missing": false, "value_on_page": 1110, "text": "This name has a square of great value that will be composed during the exaltation of Saturn. Whoever continually performs the chant of this glorious Name. God makes that he does not need creatures, and whoever persists in its chant until they enters into harmony with some of the spiritual entities. Will obtain whatever they desire."}}, {"index": 90, "name": "Al Mani'", "arabic": "الْمَانِع", "meaning": "The Preventer of Harm", "value": 161, "khodam": ["Rahyail"], "talisman": {"grid": [["I", "N", "A", "M"], ["2", "39", "71", "49"], ["42", "3", "48", "68"], ["47", "69", "41", "4"]], "grid_missing": false, "value_on_page": 161, "text": "Whoever recites this sublime Name continuously. God protects them from everything that inspires fear. This chant is very beneficial for the sick and the convalescent, and also for everyone who is tempted by earthly passions. And this Name has a square of magnificent value that is composed by the secret will know, so try to understand and you will prosper."}}, {"index": 91, "name": "Ad Daar", "arabic": "الضَّار", "meaning": "The Creator of the Harmful", "value": 1001, "khodam": ["Sathail"], "talisman": {"grid": [["300", "303", "306", "292"], ["305", "293", "299", "304"], ["294", "308", "301", "298"], ["302", "297", "295", "307"]], "grid_missing": false, "value_on_page": 1001, "text": "This sublime and resplendent name and this marvelous chant is useful to cause illnesses and diseases if it is written and recited at the appropriate times for it, or if it is recited with internal concentration."}}, {"index": 92, "name": "An Nafi'", "arabic": "النَّافِع", "meaning": "The Creator of Good", "value": 201, "khodam": ["Thahthayail"], "talisman": {"grid": [["49", "52", "58", "42"], ["57", "43", "48", "53"], ["44", "60", "50", "47"], ["51", "46", "45", "59"]], "grid_missing": false, "value_on_page": 201, "text": "In this Sublime Name resides the healing of every sick person and the relief of every afflicted person. One who continually invokes it while they find themself in a dangerous situation, God delivers them from it. And if they are endowed with a sincere spiritual condition and perseveres in their recitation until they enter into harmony with some of their spiritual entities. They will not touch with their hand anyone who suffers harm without God making their evil disappear. And in the same way, he composes a magic square in a silver seal with the moon in its exaltation, God heals every sick person who bears this seal."}}, {"index": 93, "name": "An Nur", "arabic": "النُّور", "meaning": "The Light", "value": 256, "khodam": ["Hahthayail"], "talisman": {"grid": [["55", "75", "77", "49"], ["65", "61", "59", "71"], ["57", "69", "67", "63"], ["79", "51", "53", "73"]], "grid_missing": false, "value_on_page": 256, "text": "The name has a square of magnificent power known to the people of pure hearts. Whoever continually recites this sublime Name, God enlightens their heart. And it has a square of great value. Which will be composed during the apogee of the sun. When some matter is obscure to a person, so that they are not able to discern right from wrong or if its found lost and recites the name the number of times the numerical values of its letters with sincere resolution. God will show them the way and guide them to the right."}}, {"index": 94, "name": "Al Hadi", "arabic": "الْهَادِي", "meaning": "The Guide", "value": 20, "khodam": ["Athyail"], "talisman": {"grid": [["YA", "DAL", "ALIF", "HA"], ["110", "8", "11", "36"], ["9", "113", "33", "10"], ["34", "9", "10", "112"]], "grid_missing": false, "value_on_page": 20, "text": "This resplendent name is beneficial to every traveler on their path as long as sincerity is found in their search for the light. And it is one of the Names that does not have its own magic square. And if it is desired to arrange it in a square. The names of its letters will be used in this way: HA, ALIF, DAL, YA. A certain saint said: whoever recites it constantly is helped by God in all the visible and hidden circumstances of them. Whoever composes it in a silver seal while the moon is in its exaltation and carries it with them is helped in devout acts. And whoever hangs it around the neck of a baby who has difficulties suckling, they are guided. It is one of the glorious Names for those who confuse the way, and if they enter the darkness and say “Oh guide me, Guide me” then they are really guided towards the place they are looking for. In it reside extraordinary secrets for the lords of spiritual states, and it is one of the recitations of the angel Raphael."}}, {"index": 95, "name": "Al Badi'", "arabic": "الْبَدِيع", "meaning": "The Originator / Incomparable", "value": 86, "khodam": ["Hafyail"], "talisman": {"grid": [["I", "I", "D", "B"], ["9", "3", "43", "31"], ["1", "35", "5", "45"], ["6", "38", "34", "8"]], "grid_missing": false, "value_on_page": 86, "text": "This Sublime Name is profitable for whoever wishes to show an ingenuity or deed that has no precedent and it has a square of magnificent power. A certain wise said that whoever performs the chant of this beautiful name will not fail to learn new things about the divine Sciences. And God will cause the sciences to emanate from their tongue."}}, {"index": 96, "name": "Al Baqi'", "arabic": "الْبَاقِي", "meaning": "The Everlasting One", "value": 113, "khodam": ["'Athyail"], "talisman": {"grid": [["I", "Q", "A", "B"], ["20", "6", "51", "36"], ["27", "4", "52", "30"], ["56", "3", "9", "45"]], "grid_missing": false, "value_on_page": 113, "text": "This sublime name is to be engraved when the ascendant is a fixed constellation, for the purpose of preserving those things which are feared to corrupt. And you should know that they who are devoted to its chant will not be affected by any disease during their lifetime. Being that what it confers is eternal subsistence. And every king of the earth who performs its chant sees their kingdom consolidated and is safe from catastrophes."}}, {"index": 97, "name": "Al Warith", "arabic": "الْوَارِث", "meaning": "The Inheritor of All", "value": 707, "khodam": ["Daryail", "Hadyail"], "talisman": {"grid": [["T", "R", "A", "W"], ["5", "2", "199", "501"], ["198", "498", "8", "3"], ["4", "7", "499", "197"]], "grid_missing": false, "value_on_page": 707, "text": "Whoever constantly performs the chant of this supreme Name with the object of obtaining something that is not in their hands. God causes them to inherit it. Either on the initiative of the one in whose hands it is, or because they are forced to do so. And it is a recitation of great power and very profitable for the most important successors and for the heirs."}}, {"index": 98, "name": "Al Rashid", "arabic": "الرَّشِيد", "meaning": "The Righteous Teacher / Unerring", "value": 514, "khodam": ["Sarthayail", "Sahyail"], "talisman": {"grid": [["D", "I", "S", "R"], ["299", "201", "3", "11"], ["202", "302", "8", "2"], ["9", "1", "203", "301"]], "grid_missing": false, "value_on_page": 514, "text": "Whoever constantly recites this name, gets that all their vicissitudes have a good conclusion. And those who arrange it in a square and carry it with them. God makes their spiritual and physical condition suitable and they do not regret any act. And it has a sublime square which will be known to the masters of information."}}, {"index": 99, "name": "As Shabur", "arabic": "الصَّبُور", "meaning": "The Patient One", "value": 298, "khodam": ["Hahyail"], "talisman": {"grid": [["R", "U", "B", "S"], ["89", "3", "9", "197"], ["8", "198", "88", "4"], ["1", "91", "199", "7"]], "grid_missing": false, "value_on_page": 298, "text": "Whoever performs the continuous chant of this name, God grants them with steadfastness in the face of misfortunes. They will not find themselves unable to finish any work started. It is very useful for people who make great efforts and to bear the hardships of strenuous work. It has a magic square of exceptional power, which is indicated for travelers who are in the first steps of the Path, except that it has to be composed when the ascendant is one of the fixed zodiacal constellation."}}];
+const ABJAD = [[1, "ا", "Alif", "A", 1], [2, "ب", "Ba", "B", 2], [3, "ج", "Jim", "G", 3], [4, "د", "Dal", "D", 4], [5, "ه", "Ha", "H", 5], [6, "و", "Waw", "W", 6], [7, "ز", "Zayn", "Z", 7], [8, "ح", "Hha", "HH", 8], [9, "ط", "Tta", "TT", 9], [10, "ي", "Ya", "Y", 10], [11, "ك", "Kaf", "K", 20], [12, "ل", "Lam", "L", 30], [13, "م", "Mim", "M", 40], [14, "ن", "Nun", "N", 50], [15, "س", "Sin", "S", 60], [16, "ع", "Ayn", "'A", 70], [17, "ف", "Fa", "F", 80], [18, "ص", "Sad", "SS", 90], [19, "ق", "Qaf", "Q", 100], [20, "ر", "Ra", "R", 200], [21, "ش", "Shin", "Sh", 300], [22, "ت", "Ta", "T", 400], [23, "ث", "Tha", "Th", 500], [24, "خ", "Kha", "Kh", 600], [25, "ذ", "Dhal", "Dh", 700], [26, "ض", "Dad", "DD", 800], [27, "ظ", "Zza", "ZZ", 900], [28, "غ", "Ghayn", "Gh", 1000]];
+const PLANETARY_DAYS = [["Sunday", "Sun", "☉", "Ruqaya'il", "روقيائيل", "Al-Madhhab", "المذهب"], ["Monday", "Moon", "☽", "Jibra'il", "جبريائيل", "Al-Abyadd", "الأبيض"], ["Tuesday", "Mars", "♂", "Samsama'il", "سمسمائيل", "Al-Ahmar", "الأحمر"], ["Wednesday", "Mercury", "☿", "Mika'il", "ميكائيل", "Burqan", "برقان"], ["Thursday", "Jupiter", "♃", "Sarfya'il", "صرفيائيل", "Shamhurash", "شمهورش"], ["Friday", "Venus", "♀", "'Anya'il", "عنيائيل", "Zawba'ah", "زوبعة"], ["Saturday", "Saturn", "♄", "Kasfaya'il", "كسفيائيل", "Maymun", "ميمون"]];
+const MYSTERY_LETTERS = [["ا", "Alif", "Aries"], ["ل", "Lam", "Taurus"], ["م", "Mim", "Gemini"], ["ص", "Sad", "Cancer"], ["ر", "Ra", "Leo"], ["ك، ق", "Kaf, Qaf", "Virgo"], ["ح، ه", "Ha, Ha", "Libra"], ["ي", "Ya", "Scorpio"], ["ع", "Ayn", "Sagittarius"], ["ط", "Ta", "Capricorn"], ["س", "Sin", "Aquarius"], ["ن", "Nun", "Pisces"]];
+const SEMINAR = {"verses": [{"ref": "Qur'an 7:180 (Al-A'raf)", "text": "God's Names are described here as \"most beautiful\" (al-asma al-husna). The verse instructs believers to call upon Him by them, and to leave aside those who distort their meaning."}, {"ref": "Qur'an 17:110 (Al-Isra)", "text": "Whether one calls upon \"Allah\" or upon \"Ar-Rahman,\" it makes no difference — both point to the same One. His, in either case, are the most beautiful Names."}, {"ref": "Qur'an 59:22-24 (Al-Hashr)", "text": "A concentrated sequence of attributes: Knower of the unseen and the witnessed, the Compassionate, the Merciful, the Sovereign, the Holy, the Source of Peace, the Guardian of Faith, the Protector, the Almighty, the Compeller, the Supreme. Then: the Creator, the Evolver, the Bestower of Forms — to Him belong the most beautiful Names, and all that is in the heavens and earth glorifies Him."}, {"ref": "Qur'an 57:3 (Al-Hadid)", "text": "He is described as the First and the Last, the Manifest and the Hidden — and as having knowledge of all things."}], "sections": [{"title": "Where the Names Come From", "body": "The source frames the ninety-nine Names as the record of a long unfolding: as human spiritual awareness deepened, more facets of the divine were perceived and given names. Earlier stages of that unfolding, in this account, projected those same qualities outward as separate deities — Venus for love, Thoth for wisdom, and so on — a polytheistic phase read here as the externalizing of dormant inner divine qualities rather than as separate powers in their own right. The 99 Names are presented as that same expansion routed back toward a single, ultimately unnameable Essence — with \"Allah\" itself held to be the Greatest Name, containing and exceeding all ninety-nine."}, {"title": "Letters, Numbers, and Angelic Khodams", "body": "Each Arabic letter carries a numerical value under the abjad system, and is traditionally paired with a khodam — an attendant angelic server. The letters making up a given Divine Name sum to a total value, which becomes the customary count for its recitation. Which khodam belongs to which Name varies across manuscripts and lineages; the correspondences catalogued here follow one such compilation, offered for reference rather than as a single fixed authority."}, {"title": "Recitation and Ritual Method", "body": "The method described: begin with ablution (wudu) and a settled, quiet space. If reciting outside the five daily prayers, open with a general invocation or the Fatiha. Choose a Name suited to the need at hand, then recite it either its base numerical count, or that count multiplied by 11 or 19 — or simply continue until an inward shift is felt. A dedicated tasbih (prayer counter) is kept for one Name only, so its charge doesn't mix with another's. When reciting, the prefix \"Al-\" is dropped in favor of the vocative \"Ya—\", with a \"-u\" ending: \"Al-Jabbar\" becomes \"Ya Jabbaru.\" Volume moves from spoken, to whispered, to silent repetition and back, avoiding monotony, and the session closes with a short prayer of thanks."}, {"title": "Beyond Petition: Dhikr as Remembrance", "body": "The source distinguishes two registers of practice. Chanting toward a material aim — protection, provision, a specific outcome — is treated as the lower, thaumaturgical use. The higher one is dhikr proper: not mechanical repetition but active remembrance, aimed at nearness to God (what the text calls the \"unio mystica\") rather than any secondary effect. Any psychological benefit — the reciter beginning to embody the quality of the Name they repeat — is framed as a byproduct of that remembrance, not its purpose."}, {"title": "The Names as an Oracle", "body": "The source proposes a divinatory use: Name-inscribed chips or tokens, drawn from a pouch, functioning something like the I Ching or the (long-vanished) Urim and Thummim of Jewish tradition. The exact drawing and reading method is left to the practitioner to develop through direct use."}, {"title": "Preparation and Guidance", "body": "Before any of the above, the source recommends a real period of purification and character-work — accumulating grounding knowledge, practicing goodwill, training intuition — ideally under supervision, since a solitary practitioner is poorly placed to judge their own progress or notice creeping pride. The balance struck between mystical feeling and disciplined will/intellect is, in this framing, the mark of the mature practitioner (\"the magi\")."}, {"title": "A Note on Angelic Evocation", "body": "The source includes one worked example of evoking an attendant angel — reciting \"Al-'Aziim\" (invoked as \"Ya Aziimu\") 1020 times daily after the five prayers, for roughly two months, on a vegetarian diet, closing each session with a formal Arabic supplication. That closing prayer is a substantial standalone text and isn't reproduced here in full; the structure above summarizes its place in the rite."}, {"title": "On the Name \"Allah\" Itself", "body": "The source cites Frater Achad's reading of AL-LA (\"Allah\") as pointing toward the Ain, the \"no-thing\" — the inconceivable Absolute — distinguishing Allah from the Elohim and other creator/demiurge figures of neighboring systems. It then lists five essential qualities attributed to Allah alone: Qidam (existing before beginning), Baqa (persisting after end), Wahdaniyyah (uniqueness, without partner or resemblance), Mukhalafatu-lil-hawadith (unlikeness to anything created), and Qiyam bi-nafsihi (self-subsistence, needing nothing). Alongside these, eight perfections: Hayat (life), 'Ilm (knowledge), Sam' (hearing), Basar (sight), Iradah (will), Qudrah (power), Takwin (the capacity to bring into being), and Kalam (speech/word)."}], "source_note": "Adapted and condensed from \"The 99 Beautiful Divine Names of Allah,\" © 2001 Luxamore (indotalisman.com). Paraphrased for this reference tool; consult the original for the full text and the complete invocation of Qanyail."};
+const DELIVERED_BY = {"title": "Ahmad al-Buni", "subtitle": "and the Shams al-Ma'arif", "arabic": "شمس المعارف", "paragraphs": ["Every talismanic square gathered in this collection descends from a single towering source: Shams al-Ma'arif al-Kubra — \"The Great Sun of Gnosis\" — still regarded as the foremost work on talismans and letter-science to survive from the medieval Islamic world, and the ancestor text behind most of the \"tested method\" charm-books still circulated across the Muslim world today.", "Its reputed author, Ahmad ibn Ali al-Buni al-Malki, died in 1225 CE, but remarkably little else about his life is firmly documented. What's generally accepted: he was born in Buna — modern Annaba, Algeria — under the Almohad Caliphate, and later settled in Ayyubid Egypt, where he trained among the Sufi masters of his generation and was, by some accounts, a contemporary of the great Ibn Arabi. His writing centered on 'ilm al-huruf, the science of letters — treating the Arabic alphabet not as mere notation but as a structure of numerical and spiritual force, in which every letter carries a value, a rank, and an attending intelligence.", "This discipline was not originally what its own practitioners called sorcery. Within the tradition it went by gentler names: Ilm al-Hikmah, the Knowledge of Wisdom; Ilm al-Simiyah, the Study of the Divine Names; Ruhaniyat, spirit-work. Al-Buni is specifically credited with a bordering technique for constructing magic squares, and — closer to home for this collection — with building letter-arrays keyed directly to the 99 Names of God, the direct ancestor of the wafqs housed in this tool.", "Modern scholarship is honest about the uncertainty here: al-Buni's authorship of the Shams al-Ma'arif as it survives today is disputed, and the text almost certainly grew, layer upon layer, in the hands of copyists and compilers for centuries after his death. What isn't in question is its reach and its staying power. Whatever the true chain of authorship, it remains the seminal work on theurgy and the esoteric arts to this day — and the talismans gathered here, gaps and all, are one small attempt to carry a fragment of that inheritance forward with care."], "source_note": "Biographical details drawn from the English Wikipedia entry \"Ahmad al-Buni,\" consulted July 2026."};
+const ACKNOWLEDGMENTS = {"name": "Uthman Ken", "alt_name": "Mufti Khrollo", "bio_paragraphs": ["Somewhere between the age of the hand-copied manuscript and the age of the smartphone, a tremendous amount of human knowledge simply got stuck. Not lost, exactly — the pages still exist, tucked into archives, out-of-print reprints, and scanned PDFs traded quietly between collectors — but stuck: locked behind archaic handwriting, inconsistent transliteration, and formatting that assumes you already know what you're looking at.", "Uthman Ken, who also writes and works under the name Mufti Khrollo, has put his energy toward the unglamorous work of getting that knowledge unstuck. His core project is digitizing and modernizing the hermetic and esoteric sciences of the medieval world — its numerology, its angelic correspondences, its planetary systems, its letter-magic — not as museum pieces to be admired from behind glass, but as living reference tools someone can actually open, search, and use.", "That means starting every project the hard way, at the primary source: old manuscript plates, scanned tables, images of pages nobody has bothered to transcribe properly in a hundred years. From there comes line-by-line verification against the tradition, catching the small errors and inconsistencies that inevitably creep in across centuries of hand-copying, and only once the material can be trusted, building it into something usable.", "It is slow, exacting work, carried out in service of one simple conviction: that this body of knowledge deserves the same rigor, and the same accessibility, as any other field worth taking seriously."], "transcription_note": "Every one of the 99 talismanic tables in this collection was hand-transcribed and verified against the manuscript record by Uthman Ken.", "links": [{"label": "Amazon Author", "handle": "Uthman Ken", "url": "https://www.amazon.com/s?k=Uthman+Ken&i=stripbooks", "icon": "📚"}, {"label": "Substack", "handle": "mufti963khrollo", "url": "https://mufti963khrollo.substack.com", "icon": "✒️"}, {"label": "TikTok", "handle": "@thegnosticmuslim", "url": "https://www.tiktok.com/@thegnosticmuslim", "icon": "🎬"}, {"label": "Instagram", "handle": "khrollo963", "url": "https://www.instagram.com/khrollo963", "icon": "📷"}, {"label": "GitHub", "handle": "khrollo963", "url": "https://github.com/khrollo963", "icon": "💻"}], "donate": {"label": "Support the Work", "handle": "@everythingken", "url": "https://paypal.me/everythingken"}};
+
+/* ================= COSMIC BACKGROUND ================= */
+function initStarfield(){
+  const wrap = document.getElementById('stars');
+  const n = 90;
+  let html = '';
+  for(let i=0;i<n;i++){
+    const x = Math.random()*100, y = Math.random()*100;
+    const size = (Math.random()*2 + 0.6).toFixed(2);
+    const dur = (Math.random()*4 + 2.5).toFixed(2);
+    const delay = (Math.random()*5).toFixed(2);
+    html += `<div class="star" style="left:${x}%; top:${y}%; width:${size}px; height:${size}px; animation-duration:${dur}s; animation-delay:${delay}s;"></div>`;
+  }
+  wrap.innerHTML = html;
+}
+
+function initMandala(){
+  // 12-fold Islamic geometric star pattern, line-art, drawn once and slowly rotated via CSS
+  const cx=300, cy=300, colors=['#39ffb0','#7b2ff7','#e026c4'];
+  let svg = `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">`;
+  const rings = [260, 200, 140, 80];
+  rings.forEach((r, ri)=>{
+    const points = 12;
+    let path = '';
+    for(let i=0;i<=points;i++){
+      const a1 = (Math.PI*2*i/points) - Math.PI/2;
+      const a2 = (Math.PI*2*(i+0.5)/points) - Math.PI/2;
+      const outer = r, inner = r*0.72;
+      const x1 = cx + outer*Math.cos(a1), y1 = cy + outer*Math.sin(a1);
+      const x2 = cx + inner*Math.cos(a2), y2 = cy + inner*Math.sin(a2);
+      path += (i===0?'M':'L') + x1.toFixed(1) + ',' + y1.toFixed(1) + ' L' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ';
+    }
+    svg += `<polygon points="" />`;
+    svg += `<path d="${path}Z" fill="none" stroke="${colors[ri%colors.length]}" stroke-width="1.1" />`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[ri%colors.length]}" stroke-width="0.6" opacity="0.5"/>`;
+  });
+  // connecting radial lines
+  for(let i=0;i<24;i++){
+    const a = (Math.PI*2*i/24);
+    const x1 = cx + 60*Math.cos(a), y1 = cy + 60*Math.sin(a);
+    const x2 = cx + 260*Math.cos(a), y2 = cy + 260*Math.sin(a);
+    svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#39ffb0" stroke-width="0.4" opacity="0.35"/>`;
+  }
+  svg += `</svg>`;
+  document.getElementById('mandala-svg').innerHTML = svg;
+}
+
+/* ================= TAB SWITCHING ================= */
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= HELPERS ================= */
+function khodamText(khodam){
+  if(!khodam || khodam.length===0) return "Not recorded in the source list";
+  return khodam.join(" / ");
+}
+function isGridMissing(t){ return !t || !t.grid; }
+function isFullyMissing(t){ return !t || (!t.grid && !t.text); }
+
+/* ================= GRID TAB ================= */
+function renderGrid(){
+  const allah = NAMES.find(n=>n.index===0);
+  const allahCard = document.getElementById('allah-card');
+  allahCard.innerHTML = `
+    <div class="arabic">${allah.arabic}</div>
+    <div class="eng">Allāh &middot; Ism al-A'ẓam</div>
+    <div class="tag">the Greatest Name, containing all others</div>`;
+  allahCard.addEventListener('click', ()=>openModal(0));
+
+  const grid = document.getElementById('names-grid');
+  const rest = NAMES.filter(n=>n.index>0).sort((a,b)=>a.index-b.index);
+  grid.innerHTML = rest.map(n=>`
+    <div class="name-cell${isGridMissing(n.talisman)?' missing-flag':''}" data-idx="${n.index}">
+      <span class="idx">${n.index}</span>
+      <div class="ar arabic">${n.arabic}</div>
+      <div class="en">${n.name}</div>
+    </div>`).join('');
+  grid.querySelectorAll('.name-cell').forEach(cell=>{
+    cell.addEventListener('click', ()=>openModal(parseInt(cell.dataset.idx)));
+  });
+}
+
+/* ================= ROSTER TAB ================= */
+function renderRoster(){
+  const wrap = document.getElementById('roster-grid');
+  wrap.innerHTML = NAMES.map(n=>`
+    <div class="roster-item" data-idx="${n.index}">
+      <span class="n">${n.index}.</span>
+      <span class="name arabic" style="font-size:0.95rem;">${n.arabic}</span>
+      <span class="name">${n.name}</span>
+    </div>`).join('');
+  wrap.querySelectorAll('.roster-item').forEach(el=>{
+    el.addEventListener('click', ()=>openModal(parseInt(el.dataset.idx)));
+  });
+}
+
+/* ================= SEMINAR TAB ================= */
+function renderSeminar(){
+  const versesWrap = document.getElementById('verses-wrap');
+  versesWrap.innerHTML = SEMINAR.verses.map(v=>`
+    <div class="verse-card">
+      <div class="ref">${v.ref}</div>
+      <p>${v.text}</p>
+    </div>`).join('');
+
+  const semWrap = document.getElementById('seminar-wrap');
+  semWrap.innerHTML = SEMINAR.sections.map(s=>`
+    <div class="seminar-section">
+      <h3 class="display">${s.title}</h3>
+      <p>${s.body}</p>
+    </div>`).join('');
+
+  document.getElementById('source-note').textContent = SEMINAR.source_note;
+}
+
+/* ================= ABJAD TAB ================= */
+function renderAbjad(){
+  const table = document.getElementById('abjad-table');
+  let rows = '<tr><th>Seq.</th><th>Letter</th><th>Name</th><th>Latin</th><th>Value</th></tr>';
+  ABJAD.forEach(([seq, ar, name, translit, val])=>{
+    rows += `<tr><td>${seq}</td><td class="ar arabic">${ar}</td><td>${name}</td><td>${translit}</td><td class="val">${val}</td></tr>`;
+  });
+  table.innerHTML = rows;
+}
+
+const ABJAD_MAP = (()=>{
+  const m = {};
+  ABJAD.forEach(([seq, ar, name, translit, val])=>{ m[ar] = {val, name}; });
+  m['أ']=m['ا']; m['إ']=m['ا']; m['آ']=m['ا']; m['ء']=m['ا'];
+  m['ة']=m['ه']; m['ى']=m['ي'];
+  return m;
+})();
+function stripDiacritics(str){
+  return str.replace(/[\u064B-\u0652\u0670\u0640\s]/g,'');
+}
+function calcAbjad(str){
+  const clean = stripDiacritics(str);
+  let total = 0; const parts=[];
+  for(const ch of clean){
+    const entry = ABJAD_MAP[ch];
+    if(entry){ total += entry.val; parts.push(`${ch}=${entry.val}`); }
+  }
+  return {total, parts};
+}
+function initAbjadCalc(){
+  const input = document.getElementById('abjad-input');
+  const result = document.getElementById('abjad-result');
+  const breakdown = document.getElementById('abjad-breakdown');
+  input.addEventListener('input', ()=>{
+    const v = input.value.trim();
+    if(!v){ result.textContent='—'; breakdown.textContent=''; return; }
+    const {total, parts} = calcAbjad(v);
+    result.textContent = total ? ('Total: '+total) : 'No recognized letters';
+    breakdown.textContent = parts.join('  +  ');
+  });
+}
+
+/* ================= DAYS OF WEEK TAB ================= */
+function renderDays(){
+  const wrap = document.getElementById('days-list');
+  const todayIdx = new Date().getDay();
+  wrap.innerHTML = PLANETARY_DAYS.map((d,i)=>{
+    const [day, planet, glyph, angel, angelAr, terr, terrAr] = d;
+    const isToday = i===todayIdx;
+    return `
+    <div class="day-row${isToday?' today':''}">
+      <div class="dayname">${day}${isToday?'<span class="today-badge">Today</span>':''}<br><span style="color:var(--starlight-dim); font-size:0.82rem;">${planet}</span></div>
+      <div class="glyph">${glyph}</div>
+      <div class="angel"><span class="lbl">Angel</span>${angel}<span class="ar arabic">${angelAr}</span></div>
+      <div class="terr"><span class="lbl">Terrestrial Court</span>${terr}<span class="ar arabic">${terrAr}</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* ================= MYSTERY LETTERS TAB ================= */
+function renderMystery(){
+  const list = document.getElementById('zodiac-list');
+  list.innerHTML = MYSTERY_LETTERS.map(([ar,lat,sign])=>`
+    <div class="zodiac-row">
+      <div class="ar arabic">${ar}</div>
+      <div class="znames">
+        <span class="zlet">${lat}</span>
+        <span class="zsign">${sign}</span>
+      </div>
+    </div>`).join('');
+
+  const R = 170, cx=200, cy=200, labelR = 140, letterR = 185;
+  let svg = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#39ffb0" stroke-width="1.5" opacity="0.7"/>
+    <circle cx="${cx}" cy="${cy}" r="${R-38}" fill="none" stroke="#7b2ff7" stroke-width="1" opacity="0.45"/>`;
+  MYSTERY_LETTERS.forEach((entry, i)=>{
+    const [ar, lat, sign] = entry;
+    const angle = (Math.PI*2*i/12) - Math.PI/2;
+    const x1 = cx + R*Math.cos(angle), y1 = cy + R*Math.sin(angle);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#39ffb0" stroke-width="0.6" opacity="0.25"/>`;
+    const midAngle = angle + (Math.PI*2/12)/2;
+    const lx = cx + labelR*Math.cos(midAngle), ly = cy + labelR*Math.sin(midAngle);
+    const tx = cx + letterR*Math.cos(midAngle), ty = cy + letterR*Math.sin(midAngle);
+    svg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#39ffb0" font-size="20" font-family="Amiri, serif" text-anchor="middle" dominant-baseline="middle">${ar}</text>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" fill="#eafff5" font-size="9.5" font-family="Space Mono, monospace" text-anchor="middle" letter-spacing="0.5">${sign.toUpperCase()}</text>`;
+  });
+  svg += `<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="#e026c4" stroke-width="1"/>
+    <text x="${cx}" y="${cy+5}" fill="#ffb347" font-size="20" text-anchor="middle" font-family="serif">۞</text>
+  </svg>`;
+  document.getElementById('wheel-wrap').innerHTML = svg;
+}
+
+/* ================= MISCELLANEOUS CALCULATIONS ================= */
+function isNumericCell(s){ return /^\d+$/.test((s||'').trim()); }
+
+function computeGridMath(grid){
+  const rows = grid.length;
+  const cols = grid[0] ? grid[0].length : 0;
+  const calcs = [];
+
+  grid.forEach((row, ri)=>{
+    const nums = row.filter(isNumericCell).map(Number);
+    if(nums.length >= 2){
+      calcs.push({label:`Horizontal — Row ${ri+1}`, parts:nums, sum:nums.reduce((a,b)=>a+b,0)});
+    }
+  });
+
+  for(let c=0;c<cols;c++){
+    const nums = grid.map(row=>row[c]).filter(isNumericCell).map(Number);
+    if(nums.length >= 2){
+      calcs.push({label:`Vertical — Column ${c+1}`, parts:nums, sum:nums.reduce((a,b)=>a+b,0)});
+    }
+  }
+
+  const rowIsNumeric = grid.map(row=>row.some(isNumericCell));
+  const coreRows = grid.filter((row,ri)=>rowIsNumeric[ri]);
+  const colIsNumeric = [];
+  for(let c=0;c<cols;c++){ colIsNumeric.push(coreRows.some(row=>isNumericCell(row[c]))); }
+  const core = coreRows.map(row=>row.filter((cell,ci)=>colIsNumeric[ci]));
+  const coreR = core.length, coreC = core[0]?core[0].length:0;
+  const diagLen = Math.min(coreR, coreC);
+
+  if(diagLen>=2){
+    const main = []; for(let i=0;i<diagLen;i++) main.push(core[i][i]);
+    const mn = main.filter(isNumericCell).map(Number);
+    if(mn.length>=2) calcs.push({label:'Diagonal Line 1 (↘)', parts:mn, sum:mn.reduce((a,b)=>a+b,0)});
+
+    const anti = []; for(let i=0;i<diagLen;i++) anti.push(core[i][coreC-1-i]);
+    const an = anti.filter(isNumericCell).map(Number);
+    if(an.length>=2) calcs.push({label:'Diagonal Line 2 (↙)', parts:an, sum:an.reduce((a,b)=>a+b,0)});
+  }
+
+  if(coreR>=2 && coreC>=2){
+    const cornerCells = [core[0][0], core[0][coreC-1], core[coreR-1][0], core[coreR-1][coreC-1]];
+    const cn = cornerCells.filter(isNumericCell).map(Number);
+    const countWords = {2:'Two', 3:'Three', 4:'Four'};
+    if(cn.length>=2){
+      const label = cn.length===4 ? 'The Four Corners' : `The Corners (${countWords[cn.length]} of Four)`;
+      calcs.push({label, parts:cn, sum:cn.reduce((a,b)=>a+b,0)});
+    }
+  }
+
+  if(rows%2===1 && cols%2===1){
+    const cv = grid[(rows-1)/2][(cols-1)/2];
+    if(isNumericCell(cv)) calcs.push({label:'Center Cell', parts:[Number(cv)], sum:Number(cv), single:true});
+  }
+
+  const allNums = grid.flat().filter(isNumericCell).map(Number);
+  if(allNums.length>=2){
+    calcs.push({label:'Grand Total — Every Numeral', parts:allNums, sum:allNums.reduce((a,b)=>a+b,0)});
+  }
+
+  return calcs;
+}
+
+function buildMiscCalcHtml(grid){
+  const calcs = computeGridMath(grid);
+  if(calcs.length===0) return '';
+  const lines = calcs.map(c=>{
+    if(c.single){
+      return `<div class="calc-line"><span class="clabel">${c.label}</span><span class="csum">${c.sum}</span></div>`;
+    }
+    return `<div class="calc-line"><span class="clabel">${c.label}</span><span class="cexpr">${c.parts.join(' + ')} =</span><span class="csum">${c.sum}</span></div>`;
+  }).join('');
+  return `
+  <details class="misc-calc">
+    <summary>✦ Miscellaneous Calculations</summary>
+    <div class="calc-list">${lines}</div>
+    <div class="calc-note">Every numeral in the square, summed by row, column, both diagonals, the corners${grid.length%2===1 && grid[0].length%2===1 ? ', and the center cell' : ''} — letters excluded throughout. Where the manuscript places a letter directly on a corner, that corner is left out and the line says so.</div>
+  </details>`;
+}
+
+/* ================= MODAL / DETAIL VIEW ================= */
+function buildWafqTable(grid){
+  let html = '<table class="wafq">';
+  grid.forEach(row=>{
+    html += '<tr>';
+    row.forEach(cell=>{
+      const isLetter = !/^\d+$/.test(cell.trim());
+      html += `<td class="${isLetter?'letter-cell':''}">${cell}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</table>';
+  return html;
+}
+
+function openModal(index){
+  const n = NAMES.find(x=>x.index===index);
+  const t = n.talisman;
+  const card = document.getElementById('modal-card');
+
+  let talismanHtml = '';
+  if(isFullyMissing(t)){
+    talismanHtml = `<div class="section-label">Talisman</div>
+      <p class="missing-note">Missing from manuscript.</p>`;
+  } else {
+    talismanHtml = `<div class="section-label">Talismanic Wafq</div>`;
+    if(t.grid){
+      talismanHtml += `<div class="wafq-wrap">${buildWafqTable(t.grid)}</div>`;
+      if(t.value_on_page && t.value_on_page !== n.value){
+        talismanHtml += `<div class="grid-value-note">Manuscript shows this square keyed to ${t.value_on_page}</div>`;
+      }
+      talismanHtml += buildMiscCalcHtml(t.grid);
+    } else {
+      talismanHtml += `<p class="missing-note">Talismanic square missing from manuscript.</p>`;
+    }
+    if(t.text){
+      talismanHtml += `<div class="section-label">Ritual Application</div>
+        <p class="ritual-text">${t.text}</p>`;
+    }
+  }
+
+  card.innerHTML = `
+    <button class="modal-close" id="modal-close-btn">&times;</button>
+    <div class="modal-head">
+      <div class="idx-badge">No. ${n.index}</div>
+      <div class="ar arabic">${n.arabic}</div>
+      <div class="translit display">${n.name}</div>
+      <div class="meaning">${n.meaning}</div>
+    </div>
+    <div class="modal-body">
+      <div class="stat-row">
+        <div class="stat-chip"><div class="label">Numerological Value</div><div class="val">${n.value}</div></div>
+        <div class="stat-chip khodam"><div class="label">Khodam</div><div class="val">${khodamText(n.khodam)}</div></div>
+      </div>
+      ${talismanHtml}
+    </div>
+  `;
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('modal-backdrop').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal-backdrop').classList.remove('open');
+}
+document.getElementById('modal-backdrop').addEventListener('click', (e)=>{
+  if(e.target.id==='modal-backdrop') closeModal();
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape') closeModal();
+});
+
+/* ================= DELIVERED BY TAB ================= */
+function renderDeliveredBy(){
+  const wrap = document.getElementById('delivered-wrap');
+  wrap.innerHTML = `
+    <div class="colophon-head">
+      <div class="c-arabic">${DELIVERED_BY.arabic}</div>
+      <h2 class="display">${DELIVERED_BY.title}</h2>
+      <div class="c-sub">${DELIVERED_BY.subtitle}</div>
+    </div>
+    <div class="colophon-body">
+      ${DELIVERED_BY.paragraphs.map(p=>`<p>${p}</p>`).join('')}
+    </div>
+    <p class="colophon-source">${DELIVERED_BY.source_note}</p>
+  `;
+}
+
+/* ================= ACKNOWLEDGMENTS TAB ================= */
+function renderAcknowledgments(){
+  const wrap = document.getElementById('ack-wrap');
+  const A = ACKNOWLEDGMENTS;
+  wrap.innerHTML = `
+    <div class="colophon-head">
+      <h2 class="display">${A.name}</h2>
+      <div class="c-sub">${A.alt_name}</div>
+    </div>
+    <div class="colophon-body">
+      ${A.bio_paragraphs.map(p=>`<p>${p}</p>`).join('')}
+    </div>
+    <p class="transcription-note">${A.transcription_note}</p>
+    <div class="link-grid">
+      ${A.links.map(l=>`
+        <a class="link-chip" href="${l.url}" target="_blank" rel="noopener noreferrer">
+          <span class="licon">${l.icon}</span>
+          <span class="ltext">
+            <span class="llabel">${l.label}</span>
+            <span class="lhandle">${l.handle}</span>
+          </span>
+        </a>`).join('')}
+    </div>
+    <div class="donate-block">
+      <div class="dtitle">${A.donate.label}</div>
+      <div class="dhandle">${A.donate.handle} on PayPal</div>
+      <a class="dbtn" href="${A.donate.url}" target="_blank" rel="noopener noreferrer">Donate</a>
+    </div>
+  `;
+}
+
+/* ================= INIT ================= */
+initStarfield();
+initMandala();
+renderGrid();
+renderRoster();
+renderSeminar();
+renderAbjad();
+initAbjadCalc();
+renderDays();
+renderMystery();
+renderDeliveredBy();
+renderAcknowledgments();
+</script>
+</body>
+</html>
